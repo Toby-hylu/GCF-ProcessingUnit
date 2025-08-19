@@ -1,0 +1,65 @@
+\section{Introduction}
+This article proposes a possible Non-linear function Hardware Approximation structure with Generalized Continued Fraction (GCF). Many commonly used Non-linear functions can be written as infinite continued fraction. For example, 
+\begin{equation}
+\tanh z = \frac{z}{1+\fraK{j=1}{\infty}{z^2}{2j+1}}
+\end{equation}
+Meanwhile, GCF has a recursive way to calculate, as shown below. 
+\begin{equation}
+	\text{Let } \frac{P_n}{Q_n} = \fraK{j=1}{n}{a_j}{b_j}\text{, then for }k\geq1, \left\{\begin{aligned}
+		P_{-1}=1, &P_0=b_0, &P_k = b_kP_{k-1}+a_kP_{k-2} \\
+		Q_{-1}=0, &Q_0=1, &Q_k = b_kQ_{k-1}+a_kQ_{k-2} \\
+	\end{aligned}\right.
+	\label{eq:GCF:recursive}
+\end{equation}
+In this expression, $a_j, b_j, P_k, Q_k$ are called partial numerator, partial denominator, asymptotic numerator and asymptotic denominator, respectively. \par
+Obviously, with some structure to iterate $P_n, Q_n$ and a divider, a general-purposed non-linear function calculator is feasible. The conception is shown below. \par
+\input{image/Struct.tex}%
+In the following sections, I will make discussions on the non-linear functions that may match with this proposal. This is just a note, and thus the proof or description may not be strict enough. \par
+Some formulas, besides the recursive one \ref{eq:GCF:recursive}, will be used in the following sections. Below is the reduction formula. \par
+\begin{equation}%
+	\text{reduction: }b_0 + \fraK{j=1}{\infty}{a_jc_{j-1}c_j}{b_j} = c_0\br{\frac{b_0}{c_0}+\fraK{j=1}{\infty}{a_j}{b_j/c_j}}
+	\label{eq:GCF:reduction}%
+\end{equation}%
+The equation below can be easily derived: \par
+\begin{equation}
+	b_0'+\fraK{j=1}{\infty}{a'_j}{b'_j} = \frac{\alpha}{\beta}\br{b_0+\fraK{j=1}{\infty}{a_j}{b_j}}\Rightarrow P'_k=\alpha P_k, Q'_k=\beta Q_k
+	\label{eq:GCF:homogeneous}%
+\end{equation}
+From \ref{eq:GCF:homogeneous}, it is enough to describe a continued fraction with the following 6 items. 
+\begin{equation}
+	\CFcondition{\alpha}{\alpha b_0}{a_j\br{z}}{\beta}{b_j\br{z}}%
+	\label{eq:GCF:cond}%
+\end{equation}
+The contraction formulas are also sometimes useful. \par
+\begin{align}
+	&\frac{P'_n}{Q'_n}=\frac{P_{2n+1}}{Q_{2n+1}}=b_0+\frac{a_1}{b_1}+\frac{1}{b_1}\fraK{j=1}{(j-1)/2}{-a_{2j-1}C_{2j+1}}{a_{2j+1}b_{2j+1}b_{2j}+C_{2j+1}}, &C_{2j+1}=a_{2j}\frac{b_{2j+1}}{b_{2j-1}}%
+	\label{eq:GCF:oddContraction}%
+	\\
+	&\frac{P''_n}{Q''_n}=\frac{P_{2n}}{Q_{2n}}=b_0+\frac{a_1b_2}{b_2b_1+a_2+\fraK{j=2}{j/2}{-a_{2j-2}C_{2j}}{b_{2j}b_{2j-1}+a_{2j}+C_{2j}}}, &C_{2j}=a_{2j-1}\frac{b_{2j}}{b_{2j-2}}%
+	\label{eq:GCF:evenContraction}%
+\end{align}
+If there is a series of functions $f_0, f_1, \dots$ satisfying the relationship below, \par
+\begin{equation}
+	f_{j-1}=b_{j-1}f_j + a_jf_{j+1}\Rightarrow \frac{f_j}{f_{j-1}}=\frac{1}{b_{j-1}+a_j\frac{f_{j+1}}{f_j}}%
+\end{equation}
+Then it can be derived that \par
+\begin{equation}
+	\frac{f_1}{f_0}=\frac{1}{b_0+\fraK{j=1}{\infty}{a_j}{b_j}}%
+	\label{eq:GaussCF:form}
+\end{equation}
+This is called Gauss's Continued Fraction. Hypergeometric functions may be written into this form, which will be discussed afterwards. \par
+When it is difficult to find such functions to construct Gauss's Continued Fraction, Euler's Continued Fraction may be useful. Let
+\begin{equation}
+	M_t=\sum_{j=t}^n\br{\prod_{k=t}^{j}a_k}, t\geq0
+\end{equation}
+The recursive relationship is obvious, 
+\begin{gather}
+	M_t=a_t\br{1+M_{t+1}}\\
+	\frac{1}{1+M_t}=1-\frac{M_t}{M_t+1}=1-\frac{a_t}{a_t+\frac{1}{1+M_{t+1}}}
+\end{gather}
+From above, there is Euler's Continued Fraction,
+\begin{equation}
+	M_0 = \frac{a_0}{1-\fraK{j=1}{n}{-a_j}{1+a_j}}
+	\label{eq:EulerCF:form}
+\end{equation}
+\clearpage

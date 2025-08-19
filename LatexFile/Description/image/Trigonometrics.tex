@@ -1,0 +1,81 @@
+\pgfmathsetmacro{\radius}{1}
+\pgfmathsetmacro{\arcang}{55}%
+\pgfmathsetmacro{\tanlength}{0.1 + tan{\arcang}}%
+\pgfmathsetmacro{\seclength}{0.1 + 1.0 / cos{\arcang}}%
+\pgfmathsetmacro{\cotlength}{0.1 + 1.0 / tan{\arcang}}%
+\pgfmathsetmacro{\csclength}{0.1 + 1.0 / sin{\arcang}}%
+\pgfmathsetmacro{\halfarcang}{0.5 * \arcang}%
+\pgfmathsetmacro{\halfseclength}{0.1 + 1.0 / cos{\arcang}}%
+\begin{figure}[!h]
+	\centering%
+	\resizebox{0.5\linewidth}{!}{\begin{tikzpicture}[%
+		x=10cm, y=10cm,%
+	]%
+		% circle
+		\coordinate (O) at (0,0);%
+		\draw[linestate, name path=circle] (O) circle (\radius);%
+		
+		% basic points
+		\coordinate (A) at (\arcang:1);%
+		\coordinate (B) at (-\arcang:1);%
+		\coordinate (J) at (180-\arcang:1);%
+		\path[name path=AB] (A) node[above right, labelstate] {$A$} -- (B) node[below right, labelstate] {$B$};%
+		\path[name path=AJ] (A) -- (J) node[above left, labelstate] {$J$};%
+				
+		% tangent and secant
+		\path[name path=tangent] (A) -- ($(A) + (\arcang-90:\tanlength)$);%
+		\path[name path=secant] (O) -- ($(O) + (0:\seclength)$);%
+		\path[name intersections={of=secant and tangent, by={N}}];%
+		\draw[linestate, name path=AN, dashed] (A) -- (N) node[right, labelstate] {$N$};% tangent line
+		\draw[linestate, name path=ON] (O) node[below left, labelstate] {$O$} -- (N);% secant line
+		\path[name intersections={of=ON and circle, by={D}}];%
+		\pic[anglestate] {right angle = N--A--O};%
+		
+		% cotangent and cosecant
+		\path[name path=cotangent] (A) -- ($(A) + (\arcang+90:\cotlength)$);%
+		\path[name path=cosecant] (O) -- ($(O) + (90:\csclength)$);%
+		\path[name intersections={of=cotangent and cosecant, by={M}}];%
+		\draw[linestate, name path=AM, dashed] (A) -- (M) node[above right, labelstate] {$M$};%
+		\draw[linestate, name path=OM] (O) -- (M);%
+		\path[name intersections={of=OM and circle, by={H}}];%
+		
+		% inner main rectangle
+		\draw[linestate, name path=AD] (A) -- (D) node[below right, labelstate]{$D$};%
+		\draw[linestate, dashed, name path=AH] (A) -- (H) node[above left, labelstate] {$H$};%
+		\path[name intersections={of=ON and AB, by={C}}];%
+		\path[name intersections={of=OM and AJ, by={G}}];%
+		\draw[linestate, name path=AC] (A) -- (C) node[below right, labelstate] {$C$} -- (O) -- (A);%
+		\draw[linestate, name path=AC] (A) -- (G) node[below left, labelstate] {$G$};%
+		\pic[anglestate, "$z$", anglelabelstate] {angle = C--O--A};%
+		\pic[anglestate] {right angle = A--C--O};%
+		\pic[anglestate] {right angle = A--G--O};%
+		
+		% helper points
+		\coordinate (K) at (180:\radius);%
+		\coordinate (L) at (-90:\radius);%
+		\draw[linestate, dashed] (B) -- (C);%
+		\draw[linestate, dashed] (O) -- (B);%
+		\draw[linestate, dashed] (O) -- (J);%
+		\draw[linestate, dashed] (G) -- (J);%
+		\draw[linestate, dashed] (O) -- (K) node[left, labelstate] {$K$};%
+		\draw[linestate, dashed] (O) -- (L) node[below, labelstate] {$L$};%
+		
+		% half-angle tangent
+		\path[name path=halfsecant] (O) -- (\halfarcang:\halfseclength);%
+		\path[name intersections={of=halfsecant and AN, by={I}}];%
+		\draw[linestate, dashed] (O) -- (I) node[above right, labelstate] {$I$};%
+		
+		% tangent and cotangent from D, H
+		\path[name path=OAext1] (O) -- ($(O) + (\arcang:\seclength)$);%
+		\path[name path=tanD] (D) -- ($(D) + (90:\tanlength)$);%
+		\path[name intersections={of=OAext1 and tanD, by={E}}];%
+		\draw[linestate, name path=DE] (D) -- (E) node[labelstate, below right] {$E$};%
+		\path[name path=OAext2] (O) -- ($(O) + (\arcang:\csclength)$);%
+		\path[name path=tanH] (H) -- ($(H) + (0:\cotlength)$);%
+		\path[name intersections={of=OAext2 and tanH, by={F}}];%
+		\draw[linestate, name path=HF] (H) -- (F) node[labelstate, above left] {$F$};%
+		\draw[linestate, dashed] (O) -- (F);%
+		\draw[linestate, dashed] (O) -- (E);%
+		
+	\end{tikzpicture}}%
+\end{figure}

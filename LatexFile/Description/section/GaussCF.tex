@@ -1,0 +1,200 @@
+\section{Gauss's Continued Fraction}
+\subsection{First kind}
+Gauss's Continued Fraction of the first kind is when $p=0, q=1$. Let $f_j\br{z}={}_0F_1\br{; b+j; z}, j\in\mathbb{Z}_{>0}$, according to \ref{eq:Hyper:Contiguous:b}, 
+\begin{equation}
+	{}_0F_1\br{;b+j-1;z}={}_0F_1\br{;b;z}+\frac{z}{\br{b+j}\br{b+j-1}}{}_0F_1\br{;b+j+1;z}
+	\label{eq:Gauss:first}
+\end{equation}
+Then, from \ref{eq:GaussCF:form}, there is
+\begin{equation}
+	\frac{{}_0F_1\br{;b+1;z}}{{}_0F_1\br{;b;z}}=\frac{1}{1+\fraK{j=1}{\infty}{z/\br{\br{b+j-1}{b+j}}}{1}}=\frac{b}{b+\fraK{j=1}{\infty}{z}{b+j}}
+\end{equation}
+From \ref{eq:Hyper:sin} and \ref{eq:Hyper:cos}, 
+\begin{equation}
+	\tan{z}=\frac{\sin{z}}{\cos{z}}=\frac{z{}_0F_1\br{;\frac{3}{2};-\frac{z^2}{4}}}{{}_0F_1\br{;\frac{1}{2};-\frac{z^2}{4}}}=\frac{z}{1+\fraK{j=1}{\infty}{-z^2}{2j+1}}%
+	\label{eq:Gauss:tan}%
+\end{equation}
+According to \ref{eq:Gauss:tan} and \ref{eq:GCF:cond}, 
+\begin{equation}
+	\tan{z}=\frac{Q}{P}, \left\{\CFcondition{1}{1}{-z^2}{z}{2j+1}\right.
+	\label{eq:Gauss:tan:cond}%
+\end{equation}
+The basic trigonometric functions can be derived from $\tan{\frac{z}{2}}$, and thus it is meaningful to point out the Gauss's Continued Fraction of half-angle tangent. The formulas of trigonometric functions are provided in Appendix. 
+\begin{equation}
+	\tan{\frac{z}{2}}=\frac{Q}{P}, \left\{\CFcondition{1}{2}{-z^2}{z}{4j+2}\right.
+	\label{eq:Gauss:halftan:cond}
+\end{equation}
+The hyperbolic functions are similar to their trigonometric counterparts. From \ref{eq:Hyper:cosh} and \ref{eq:Hyper:sinh}, 
+\begin{equation}
+	\tanh{z}=\frac{\sinh{z}}{\cosh{z}}=\frac{z{}_0F_1\br{;\frac{3}{2};\frac{z^2}{4}}}{{}_0F_1\br{;\frac{1}{2};\frac{z^2}{4}}}=\frac{z}{1+\fraK{j=1}{\infty}{z^2}{2j+1}}%
+	\label{eq:Gauss:tanh}%
+\end{equation}
+The condition description is also similar to its trigonometric counterpart. 
+\begin{equation}
+	\tanh{z}=\frac{Q}{P}, \left\{\CFcondition{1}{1}{z^2}{z}{2j+1}\right.
+	\label{eq:Gauss:tanh:cond}%
+\end{equation}
+Like half-angle tangent in trigonometric functions, half-argument hyperbolic tangent is also important to approximate other functions. Thus, derive the half-argument hyperbolic tangent as below. 
+\begin{equation}
+	\tanh{\frac{z}{2}}=\frac{Q}{P}, \left\{\CFcondition{1}{2}{z^2}{z}{4j+2}\right.
+	\label{eq:Gauss:halftanh:cond}
+\end{equation}
+From above and the relationship between $e^z$ and $\tanh{\frac{z}{2}}$, 
+\begin{equation}
+	\tanh{\frac{z}{2}}=\frac{e^{\frac{z}{2}}-e^{-\frac{z}{2}}}{e^{\frac{z}{2}}+e^{-\frac{z}{2}}}=\frac{e^z-1}{e^z+1}
+	\Rightarrow e^z=\frac{1+\tanh{\frac{z}{2}}}{1-\tanh{\frac{z}{2}}}
+\end{equation}
+Thus, we may derive the condition description of $e^z$ as below, 
+\begin{equation}
+	e^{z}=\frac{P+Q}{P-Q}, \left\{\CFcondition{1}{1}{z^2}{z}{2j+1}\right.
+	\label{eq:Gauss:exp:cond}
+\end{equation}
+From \ref{eq:Hyper:Bessel:bminus1} and \ref{eq:Hyper:Bessel:b}, 
+\begin{equation}
+	\frac{J_b\br{z}}{J_{b-1}\br{z}}=\frac{z}{2b}\frac{{}_0F_1\br{;1+b;-\frac{z^2}{4}}}{{}_0F_1\br{;b;-\frac{z^2}{4}}}=\frac{z}{2b+\fraK{j=1}{\infty}{-z^2/4}{2\br{b+j}}}
+	\label{eq:Gauss:ratioBessel}
+\end{equation}
+The condition description of it is: 
+\begin{equation}
+	\frac{J_b\br{z}}{J_{b-1}\br{z}}=\frac{Q}{P}, \left\{\CFcondition{1}{2b}{-z^2}{z}{2b+2j}\right.
+	\label{eq:Gauss:ratioBessel:cond}
+\end{equation}
+\subsection{Second Kind}
+The second kind is when $p=1, q=1$. According to \ref{eq:Hyper:Contiguous:a} and \ref{eq:Hyper:Contiguous:b}, 
+\begin{gather}
+	{}_1F_1\br{a;b-1;z}={}_1F_1\br{a+1;b;z}+\frac{a-b+1}{b\br{b-1}}z{}_1F_1\br{a+1;b+1;z}\\
+	{}_1F_1\br{a;b-1;z}={}_1F_1\br{a;b;z}+\frac{a}{b\br{b-1}}z{}_1F_1\br{a+1;b+1;z}
+\end{gather}
+Let $f_j\br{z}={}_1F_1\br{a+\left\lceil\frac{j}{2}\right\rceil;b+j;z}$, then we derive the first type, 
+\begin{equation}
+	\frac{{}_1F_1\br{a+1;b+1;z}}{{}_1F_1\br{a;b;z}}=\frac{b}{b+\fraK{j=1}{\infty}{C_jz}{b+j}}, C_j=\left\{\begin{aligned}
+		&a-b-\frac{j-1}{2}&&, j\in\mathbb{Z}_{\text{odd}}\\
+		&a+\frac{j}{2}&&, j\in\mathbb{Z}_{\text{even}}
+	\end{aligned}\right.
+	\label{eq:Gauss:second1}
+\end{equation}
+Similarly, let $f_j\br{z}={}_1F_1\br{a+\left\lfloor\frac{j}{2}\right\rfloor;b+j;z}$, then there is the second type, 
+\begin{equation}
+	\frac{{}_1F_1\br{a;b+1;z}}{{}_1F_1\br{a;b;z}}=\frac{b}{b+\fraK{j=1}{\infty}{C_jz}{b+j}}, C_j=\left\{\begin{aligned}
+		&a+\frac{j-1}{2}&&, j\in\mathbb{Z}_{\text{odd}}\\
+		&a-b-\frac{j}{2}&&, j\in\mathbb{Z}_{\text{even}}
+	\end{aligned}\right.
+	\label{eq:Gauss:second2}
+\end{equation}
+From \ref{eq:Hyper:gamma}, 
+\begin{equation}
+	\frac{\gamma\br{s,z}}{e^{-z}}=\frac{z^s}{s}\frac{{}_1F_1\br{s;s+1;-z}}{{}_1F_1\br{s;s;-z}}=\frac{z^s}{s+\fraK{j=1}{\infty}{-C_jz}{s+j}},
+	C_j=\left\{\begin{aligned}
+		&s+\frac{j-1}{2}&&, j\in\mathbb{Z}_{\text{odd}}\\
+		&-\frac{j}{2}&&, j\in\mathbb{Z}_{\text{even}}
+	\end{aligned}\right.
+	\label{eq:Gauss:gamma}
+\end{equation}
+As for its condition descriptions, 
+\begin{equation}
+	e^z\gamma\br{s,z}=\frac{Q}{P}, \left\{\CFcondition{1}{2s}{
+		\left\{\begin{aligned}
+			&-2z\br{2s+j-1}&&, j\in\mathbb{Z}_{\text{odd}}\\
+			&2jz&&, j\in\mathbb{Z}_{\text{even}}
+		\end{aligned}\right.
+	}{2z^s}{2\br{s+j}}\right.
+	\label{eq:Gauss:gamma:cond}
+\end{equation}
+From \ref{eq:Hyper:erf} and \ref{eq:Gauss:gamma:cond},
+\begin{equation}
+	e^{z^2}\erf{z}=\frac{Q}{P}, \left\{\CFcondition{1}{1}{\br{-1}^j2jz^2}{\frac{2z}{\sqrt{\pi}}}{1+2j}\right.
+	\label{eq:Gauss:erf:cond}
+\end{equation}
+
+\subsection{U kind}
+From \ref{eq:Hyper:U:contiguous:a} and \ref{eq:Hyper:U:contiguous:b}, U-function can also be written as Continued Fraction. 
+\begin{gather}
+	\frac{U\br{a;b;z}}{U\br{a-1;b;z}}=\frac{1}{z-b+2a+\fraK{j=1}{\infty}{-\br{a+j-1}\br{a+j-b}}{z-b+2\br{a+j}}}
+	\label{eq:Gauss:U:first}
+	\\
+	\frac{U\br{a;b+1;z}}{U\br{a;b;z}}=\frac{b-a}{z+b+\fraK{j=1}{\infty}{-z\br{b-a+j}}{z+b+j}}
+\end{gather}
+According to \ref{eq:Hyper:Gamma}, 
+\begin{equation}
+	\frac{z^{-s}e^z\Gamma\br{s,z}}{1}=\frac{U\br{1;s+1;z}}{U\br{0;s+1;z}}=\frac{1}{z-s+1+\fraK{j=1}{\infty}{j\br{s-j}}{z-s+2j+1}}
+	\label{eq:Gauss:Gamma}
+\end{equation}
+Write it into condition description form, 
+\begin{equation}
+	e^z\Gamma\br{s,z}=\frac{Q}{P}, \left\{\CFcondition{1}{z-s+1}{j\br{s-j}}{z^s}{z-s+2j+1}\right.
+	\label{eq:Gauss:Gamma:cond}
+\end{equation}
+According to \ref{eq:Hyper:erfc}, 
+\begin{equation}
+	e^{z^2}\erfc{z}=\frac{Q}{P}, \left\{\CFcondition{1}{2z^2+1}{2j\br{1-2j}}{\frac{2z}{\sqrt{\pi}}}{2z^2+4j+1}\right.
+	\label{eq:Gauss:erfc:cond}
+\end{equation}
+According to \ref{eq:Hyper:ExpInt}, 
+\begin{equation}
+	\frac{e^zE_n\br{z}}{1}=\frac{U\br{1;2-n;z}}{U\br{0;2-n;z}}=\frac{1}{z+n+\fraK{j=1}{\infty}{-\br{1+j}\br{n+j}}{z+n+2j}}
+	\label{eq:Gauss:ExpInt}
+\end{equation}
+The condition description is, 
+\begin{equation}
+	E_n\br{z}=\frac{Q}{P}, \left\{\CFcondition{1}{z+n}{-\br{1+j}\br{n+j}}{e^{-z}}{z+n+2j}\right.
+\end{equation}
+\subsection{Third kind}
+The third kind is derived in the case of $p=2,q=1$. Still, according to \ref{eq:Hyper:Contiguous:a} and \ref{eq:Hyper:Contiguous:b}, let $w={}_2F_1\br{a_1,a_2;b;z}$, 
+\begin{equation}
+	\begin{aligned}
+		&{}w\br{b-}=w\br{a_1+}+z\frac{\br{a_1-b+1}a_2}{b\br{b-1}}{}_2F_1\br{a_1+1,a_2+1;b+1;z}\\
+		&w\br{b-}=w\br{a_2+}+z\frac{a_1\br{a_2-b+1}}{b\br{b-1}}{}_2F_1\br{a_1+1,a_2+1;b+1;z}
+	\end{aligned}
+\end{equation}
+From above, let $f_j={}_2F_1\br{a_1+\ceilbr{\frac{j}{2}}, a_2+\floorbr{\frac{j}{2}}; b+j; z}$, then, 
+\begin{equation}
+	\frac{{}_2F_1\br{a_1+1,a_2;b+1;z}}{{}_2F_1\br{a_1,a_2;b;z}}=\frac{b}{b+\fraK{j=1}{\infty}{C_jz}{b+j}}, 
+	C_j=\left\{\begin{aligned}
+		&\br{a_1-b-\frac{j-1}{2}}\br{a_2+\frac{j-1}{2}}&&,j\in\mathbb{Z}_{\text{odd}}\\
+		&\br{a_1+\frac{j}{2}}\br{a_2-b-\frac{j}{2}}&&,j\in\mathbb{Z}_{\text{even}}
+	\end{aligned}\right.
+\end{equation}
+According to \ref{eq:Hyper:pwrAdd} and \ref{eq:Hyper:pwrSubtract}, 
+\begin{equation}
+	\frac{\br{1-z}^{-a}-\br{1+z}^{-a}}{\br{1-z}^{-a}+\br{1+z}^{-a}}=az\frac{{}_2F_1\br{\frac{a}{2}+1,\frac{a+1}{2};\frac{3}{2};z^2}}{{}_2F_1\br{\frac{a}{2},\frac{a+1}{2};\frac{1}{2};z^2}}=\frac{az}{1+\fraK{j=1}{\infty}{\br{a^2-j^2}z^2}{1+2j}}
+	\label{eq:Gauss:powerRatio}
+\end{equation}
+Its condition description is as below. 
+\begin{equation}
+	\frac{\br{1-z}^{-a}-\br{1+z}^{-a}}{\br{1-z}^{-a}+\br{1+z}^{-a}}=\frac{Q}{P}, \left\{\CFcondition{1}{1}{\br{a^2-j^2}z^2}{az}{1+2j}\right.
+	\label{eq:Gauss:powerRatio:cond}
+\end{equation}
+This formula is useful to approximate power functions with non-integer coefficient. The discussions will be given in the appendix. \par
+From \ref{eq:Hyper:ln}, 
+\begin{equation}
+	-\frac{\ln\br{1-z}}{z}=\frac{{}_2F_1\br{1,1;2;z}}{{}_2F_1\br{0,1;1;z}}=\frac{1}{1+\fraK{j=1}{\infty}{-\ceilbr{\frac{j}{2}}^2z}{1+j}}
+\end{equation}
+This is a prefect form for odd contraction given in \ref{eq:GCF:oddContraction}. After contraction, 
+\begin{equation}
+	\ln{\br{1-z}}=\frac{-2z}{2-z+\fraK{j=1}{\infty}{-j^2z^2}{\br{2-z}\br{2j+1}}}
+\end{equation}
+The condition of natural logarithm is, 
+\begin{equation}
+	\ln{\br{1-z}}=\frac{Q}{P}, \left\{\CFcondition{1}{2-z}{-j^2z^2}{-2z}{\br{2-z}\br{2j+1}}\right.
+\end{equation}
+From \ref{eq:Hyper:arctan} and \ref{eq:Hyper:artanh},
+\begin{align}
+	&\arctan{z}&&=\frac{z{}_2F_1\br{1,\frac{1}{2};\frac{3}{2};-z^2}}{{}_2F_1\br{0,\frac{1}{2};\frac{1}{2};-z^2}}&&=\frac{z}{1+\fraK{j=1}{\infty}{j^2z^2}{2j+1}}\\
+	&\artanh{z}&&=\frac{z{}_2F_1\br{1,\frac{1}{2};\frac{3}{2};z^2}}{{}_2F_1\br{0,\frac{1}{2};\frac{1}{2};z^2}}&&=\frac{z}{1+\fraK{j=1}{\infty}{-j^2z^2}{2j+1}}
+\end{align}
+Their conditions are, 
+\begin{align}
+	&\arctan{z}=\frac{Q}{P}&&, \left\{\CFcondition{1}{1}{j^2z^2}{z}{2j+1}\right.\\
+	&\artanh{z}=\frac{Q}{P}&&, \left\{\CFcondition{1}{1}{-j^2z^2}{z}{2j+1}\right.
+\end{align}
+From \ref{eq:Hyper:arcsin} and \ref{eq:Hyper:arsinh}, 
+\begin{align}
+	&\frac{\arcsin{z}}{\sqrt{1-z^2}}&&=\frac{z{}_2F_1\br{\frac{1}{2},\frac{1}{2};\frac{3}{2};z^2}}{{}_2F_1\br{-\frac{1}{2},\frac{1}{2};\frac{1}{2};z^2}}&&=\frac{1}{1+\fraK{j=1}{\infty}{\br{\br{-1}^j-j}jz^2}{2j+1}}\\
+	&\frac{\arsinh{z}}{\sqrt{1+z^2}}&&=\frac{z{}_2F_1\br{\frac{1}{2},\frac{1}{2};\frac{3}{2};-z^2}}{{}_2F_1\br{-\frac{1}{2},\frac{1}{2};\frac{1}{2};-z^2}}&&=\frac{1}{1+\fraK{j=1}{\infty}{\br{j-\br{-1}^j}jz^2}{2j+1}}
+\end{align}
+Their conditions are, 
+\begin{align}
+	&\arcsin{z}=\frac{Q}{P}&&, \left\{\CFcondition{1}{1}{\br{\br{-1}^j-j}jz^2}{\sqrt{1-z^2}}{2j+1}\right.\\
+	&\arsinh{z}=\frac{Q}{P}&&, \left\{\CFcondition{1}{1}{\br{j-\br{-1}^j}jz^2}{\sqrt{1+z^2}}{2j+1}\right.
+\end{align}
+\clearpage

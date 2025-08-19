@@ -1,0 +1,72 @@
+\section{Gamma Functions}
+In previous discussions, \ref{eq:Gauss:gamma:cond} and \ref{eq:Gauss:Gamma:cond} has provided Continued Fractions of incomplete gamma functions. 
+\begin{align}
+	&\gamma\br{s} &&= \gamma\br{s,1} + \Gamma\br{s,1}\\
+	&e\gamma\br{s,1}=\frac{Q}{P}&&, \left\{\CFcondition{1}{2s}{
+		\left\{\begin{aligned}
+			&-2\br{2s+j-1}&&, j\in\mathbb{Z}_{\text{odd}}\\
+			&2j&&, j\in\mathbb{Z}_{\text{even}}
+		\end{aligned}\right.
+	}{2}{2\br{s+j}}\right.\\
+	&e\Gamma\br{s,z}=\frac{Q}{P}&&, \left\{\CFcondition{1}{2-s}{j\br{s-j}}{1}{-s+2j+2}\right.
+\end{align}
+The above method is able to calculate gamma function. \par
+As for loggamma function, observe that, 
+\begin{equation}
+	\begin{aligned}
+		&\left.\begin{aligned}
+			&\ln\br{z-1}\ln\Gamma\br{z+1}-\ln\br{z-1}\ln\br{z}&&=\ln\br{z-1}\ln\Gamma\br{z}\\
+			&\ln\br{z}\ln\Gamma\br{z}-\ln\br{z}\ln\br{z-1}&&=\ln\br{z}\ln\Gamma\br{z-1}
+		\end{aligned}\right\}\\
+		\Rightarrow &\ln\Gamma\br{z-1}=\br{\frac{\ln\br{z-1}}{\ln\br{z}}+1}\ln\Gamma\br{z}-\frac{\ln\br{z-1}}{\ln\br{z}}\ln\Gamma\br{z+1}\\
+		\Rightarrow & \frac{\ln\Gamma\br{z}}{\ln\Gamma\br{z-1}}=\frac{\ln\br{z}}{
+		\ln\br{z-1}+\ln\br{z}+\fraK{j=1}{\infty}{
+			-\ln\br{z+j-2}\ln\br{z+j}
+		}{
+			\ln\br{z+j-1}+\ln\br{z+j}
+		}
+	}
+	\end{aligned}
+\end{equation}
+Write it as condition description, 
+\begin{equation}
+	\frac{\ln\Gamma\br{z}}{\ln\Gamma\br{z-1}}=\frac{Q}{P}, 
+	\left\{%
+		\CFcondition%
+			{1}%
+			{\ln\br{z-1}+\ln\br{z}}%
+			{-\ln\br{z+j-2}\ln\br{z+j}}%
+			{\ln\br{z}}%
+			{\ln\br{z+j-1}+\ln\br{z+j}}%
+	\right.%
+\end{equation}
+The polygamma function are defined as
+\begin{equation}
+	\psi^{\br{m}}\br{z}=\br{\frac{d}{dz}}^{\br{m+1}}\ln\Gamma\br{z}
+\end{equation}
+Like the loggamma function, polygamma functions have the recurrence relation, 
+\begin{equation}
+	\begin{aligned}
+		&\psi^{\br{m}}\br{z+1}=\psi^{\br{m}}\br{z}+\frac{\br{-1}^mm!}{z^{m+1}}\\
+		\Rightarrow & \psi^{m}\br{z-1}=\br{\br{\frac{z}{z-1}}^{m+1}+1}\psi^{m}\br{z}-\br{\frac{z}{z-1}}^{m+1}\psi^{m}\br{z+1}\\
+		\Rightarrow & \frac{\psi^{m}\br{z}}{\psi^{m}\br{z-1}}=\frac{\br{z-1}^{m+1}}{z^{m+1}+\br{z-1}^{m+1} + \fraK{j=1}{\infty}{
+			-\br{z+j-1}^{2m+2}
+		}{
+			\br{z+j-1}^{m+1}+\br{z+j}^{m+1}
+		}
+	}
+	\end{aligned}
+\end{equation}
+Write it as condition description, 
+\begin{equation}
+	\frac{\psi^{m}\br{z}}{\psi^{m}\br{z-1}}=\frac{Q}{P}, 
+	\left\{%
+		\CFcondition%
+			{1}%
+			{z^{m+1}+\br{z-1}^{m+1}}%
+			{-\br{z+j-1}^{2m+2}}%
+			{\br{z-1}^{m+1}}%
+			{\br{z+j-1}^{m+1}+\br{z+j}^{m+1}}%
+	\right.%
+\end{equation}
+\clearpage

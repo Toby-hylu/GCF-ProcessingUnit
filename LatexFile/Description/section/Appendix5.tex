@@ -1,0 +1,36 @@
+\section{Power Functions and Möbius Transform}
+Recall \ref{eq:Gauss:powerRatio} as below
+\begin{equation}
+	\frac{\br{1-z}^{-a}-\br{1+z}^{-a}}{\br{1-z}^{-a}+\br{1+z}^{-a}}=\frac{az}{1+\fraK{j=1}{\infty}{\br{a^2-j^2}z^2}{1+2j}}=\frac{Q}{P}
+\end{equation}
+If $z\neq\pm1$, 
+\begin{equation}
+	\frac{\br{\frac{1-z}{1+z}}^{-a}-1}{\br{\frac{1-z}{1+z}}^{-a}+1}=\frac{Q}{P}\Rightarrow \br{\frac{1-z}{1+z}}^{-a}=\frac{P+Q}{P-Q}
+\end{equation}
+The transform $z\to\frac{1-z}{1+z}$ is a special case of Möbius transform. The reason to use it is because for non-integer power, the function may have polar at $z=0$ and zero at $z=\infty$. With this transform, the polar and zero are moved to $z=\pm1$. \par
+The transform is symmetric, 
+\begin{gather}
+	t=\frac{1-z}{1+z}\Rightarrow z=\frac{1-t}{1+t}
+\end{gather}
+That is to say, we may rewrite the above formulas as, 
+\begin{equation}
+	t^{-a} = \frac{P+Q}{P-Q}, \frac{Q}{P} = \frac{a\frac{1-t}{1+t}}{1+\fraK{j=1}{\infty}{\br{a^2-j^2}\br{\frac{1-t}{1+t}}^2}{1+2j}}=\frac{a\br{1-t}}{1+t+\fraK{j=1}{\infty}{\br{a^2-j^2}\br{1-t}^2}{\br{1+2j}\br{1+t}}}
+\end{equation}
+Write it into condition description, with argument switched back to $z$, 
+\begin{equation}
+	z^{-a}=\frac{P+Q}{P-Q}, \left\{\CFcondition{1}{1+z}{\br{a^2-j^2}\br{1-z}^2}{a\br{1-z}}{\br{1+2j}\br{1+z}}\right.
+\end{equation}
+This continued fraction provides a method to approximate non-integer power of the argument. \par
+A special case worth mentioning is when $a=-\frac{1}{2}$: 
+\begin{equation}
+	\sqrt{z}=\frac{P+Q}{P-Q}, \frac{Q}{P}=\frac{2\br{1-z}}{2\br{1+z}+\fraK{j=1}{\infty}{-\br{1-z}^2}{2\br{1+z}}}
+\end{equation}
+Its condition is as below, 
+\begin{equation}
+	\sqrt{z}=\frac{P+Q}{P-Q}, \left\{\CFcondition{1}{2\br{1+z}}{-\br{1-z}^2}{\br{z-1}}{2\br{1+z}}\right.
+\end{equation}
+What is more, the Möbius symmetric form is extremely precise, 
+\begin{equation}
+	\sqrt{\frac{1-z}{1+z}}=\frac{P+Q}{P-Q}, \left\{\CFcondition{1}{2}{-z^2}{-z}{2}\right.
+\end{equation}
+\clearpage

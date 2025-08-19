@@ -1,0 +1,112 @@
+\section{Euler's Continued Fraction}
+Some special functions without proper Gauss's Continued Fraction may still be written as series. According to \ref{eq:EulerCF:form}, 
+\begin{equation}
+	f\br{z}=\sum_{j=0}^{\infty}c_jz^j=c_0\br{1+\frac{c_1}{z}+\br{\frac{c_2}{c_1}z}\br{\frac{c_1}{c_0}z}+\dots}=\frac{-c_0}{-1+\fraK{j=1}{\infty}{-zc_j/c_{j-1}}{1+zc_j/c_{j-1}}}
+\end{equation}
+A hypergeometric function $\hseries{p}{q}{a_1,\dots,a_p}{b_1,\dots,b_q}{z}$, can be written as the Euler's Continued Fraction, 
+\begin{equation}
+	z\frac{c_j}{c_{j-1}}=z\frac{\beta_j/j!}{\beta_{j-1}/\br{j-1}!}=\frac{z}{j}\frac{\prod_{k=1}^{p}\br{a_k+j-1}}{\prod_{k=1}^{q}\br{b_k+j-1}}
+	\label{eq:Euler:hypergeometric}
+\end{equation}
+For instance, although \ref{eq:Gauss:ratioBessel} has provided the recursive formula of Bessel functions, we still need some way to calculate $J_b\br{z}, b\in\left[0,1\right)$. From \ref{eq:Hyper:Bessel:b}, it can be derived that
+\begin{equation}
+	\Gamma\br{1+b}\br{\frac{z}{2}}^{-b}J_{b}\br{z}={}_0F_1\br{;1+b;-\frac{z^2}{4}}=\frac{-1}{-1+\fraK{j=1}{\infty}{\frac{z^2}{4j\br{b+j}}}{1-\frac{z^2}{4j\br{b+j}}}}
+\end{equation}
+Write it into condition description. 
+\begin{equation}
+	\Gamma\br{1+b}\br{\frac{z}{2}}^{-b}J_{b}\br{z}=\frac{Q}{P}, \left\{\CFcondition{1}{-1}{\frac{z^2}{4j\br{b+j}}}{-1}{1-\frac{z^2}{4j\br{b+j}}}\right.
+	\label{eq:Euler:Bessel}
+\end{equation}
+Obviously, the simplest cases are $b=0$ and $b=1$. 
+\begin{align}
+	&J_{0}\br{z}=\frac{Q}{P}&&, \left\{\CFcondition{1}{-1}{\frac{z^2}{4j^2}}{-1}{1-\frac{z^2}{4j^2}}\right.\label{eq:Euler:Bessel:0}\\
+	&J_{1}\br{z}=\frac{Q}{P}&&, \left\{\CFcondition{2}{-2}{\frac{z^2}{4j}}{-z}{1+j-\frac{z^2}{4j}}\right.\label{eq:Euler:Bessel:1}
+\end{align}
+Laurent series is defined as below. 
+\begin{equation}
+	f\br{z}=\sum_{j=-\infty}^{\infty}a_n\br{z-z_0}^{n}, a_n=\frac{1}{2\pi i}\oint_{\xi}\frac{f\br{z}dz}{\br{z-z_0}^{n+1}}
+\end{equation}
+If it is not possible to find some $n_0$ that satisfy $a_n=0 \forall n>n_0$ or $a_n=0\forall n<n_0$, then such series should be separated into positive and negative parts. 
+\begin{equation}\begin{aligned}
+	&f_+\br{z}
+	=\sum_{j=0}^{\infty}a_n\br{z-z_0}^n
+	&&=\frac{-a_0}{
+		-1+\fraK{j=1}{\infty}{
+			-\br{z-z_0}a_j/a_{j-1}
+		}{
+			1+\br{z-z_0}a_j/a_{j-1}
+		}
+	}\\
+	&f_-\br{z}=\sum_{j=1}^{\infty}a_{-n}\br{z-z_0}^{-n}
+	&&=\frac{-a_{-1}}{
+		-\br{z-z_0}+\fraK{j=1}{\infty}{
+			-\br{z-z_0}a_{-j-1}/a_{-j}
+		}{
+			\br{z-z_0}+a_{-j-1}/a_{-j}
+		}
+	}\\
+	&f\br{z}=f_+\br{z}+f_-\br{z}
+\end{aligned}\end{equation}
+The condition descriptions are, 
+\begin{equation}\begin{aligned}
+	&f_+\br{z}=\frac{Q}{P}&&, \left\{\CFcondition{1}{-1}{-\br{z-z_0}\frac{a_j}{a_{j-1}}}{-a_0}{1+\br{z-z_0}\frac{a_j}{a_{j-1}}}\right.\\
+	&f_-\br{z}=\frac{Q}{P}&&, \left\{\CFcondition{1}{-\br{z-z_0}}{-\br{z-z_0}\frac{a_{-j-1}}{a_{-j}}}{-a_{-1}}{1+\br{z-z_0}\frac{a_{-j-1}}{a_{-j}}}\right.\\
+	&a_j=\frac{1}{2\pi i}\oint_{\xi}\frac{f\br{z}dz}{\br{z-z_0}^{n+1}}
+\end{aligned}\end{equation}
+Otherwise, only one Euler's Continued Fraction is required. To take Taylor Series as an example, 
+\begin{equation}
+	f\br{z}=\sum_{j=0}^{\infty}a_n\br{z-z_0}^n=
+	\frac{-f\br{0}}{
+		-1+\fraK{j=1}{\infty}{
+			-\frac{z-z_0}{j}\frac{
+				f^{\br{j}}\br{z_0}
+			}{
+				f^{\br{j-1}}\br{z_0}
+			}
+		}{
+			1+\frac{z-z_0}{j}\frac{
+				f^{\br{j}}\br{z_0}
+			}{
+				f^{\br{j-1}}\br{z_0}
+			}
+		}
+	}
+\end{equation}
+Quotient of polynomials, such as Padé Approximant, can also be represented by the quotient of two Euler's Continued Fraction. Thus, the GCF unit can be used for these conventional methods as well. 
+\begin{equation}
+	f\br{z}\sim R_{[m,n]}=\frac{\sum_{k=0}^{m}p_kz^k}{1+\sum_{k=1}^{n}q_kz^k}=p_0\frac{-1+\fraK{j=1}{n}{-zq_j/q_{j-1}}{1+zq_j/q_{j-1}}}{-1+\fraK{j=1}{m}{-zp_j/p_{j-1}}{1+zp_j/p_{j-1}}}
+\end{equation}
+Complex exponential form of Fourier series can also match this structure. Fourier series is defined as below. 
+\begin{equation}
+	s\br{z}\sim\sum_{-\infty}^{\infty}c_ne^{\frac{2\pi inz}{T}}, c_n=\frac{1}{T}\int_{T}s\br{z}e^{-\frac{2\pi inz}{T}}dz
+\end{equation}
+If we calculate the value with this formula directly with $c_n$ stored in memory, each time we update an iteration, $e^{n\frac{2\pi iz}{T}}$ must be updated as well. 
+Rewrite it into Euler's Continued Fraction, 
+\begin{equation}\begin{aligned}
+	&s_{+}\br{z}
+	&&=\sum_{0}^{\infty}c_ne^{n\frac{2\pi iz}{T}}
+	&&=\frac{-c_0}{
+		-1+\fraK{j=1}{\infty}{
+			-e^{\frac{2\pi iz}{T}}c_j/c_{j-1}
+		}{
+			1+e^{\frac{2\pi iz}{T}}c_j/c_{j-1}
+		}
+	}\\
+	&s_{-}\br{z}
+	&&=\sum_{1}^{\infty}c_{-n}e^{-n\frac{2\pi iz}{T}}
+	&&=\frac{-c_{-1}}{
+		-e^{\frac{2\pi iz}{T}}+\fraK{j=1}{\infty}{
+			-e^{\frac{2\pi iz}{T}}c_{-j-1}/c_{-j}
+		}{
+			e^{\frac{2\pi iz}{T}}+c_{-j-1}/c_{-j}
+		}
+	}\\
+	&s\br{z}\sim s_{+}\br{z} + s_{-}\br{z}
+\end{aligned}\end{equation}
+The conditions are,
+\begin{equation}\begin{aligned}
+	&s_+\br{z}=\frac{Q}{P}&&, \left\{\CFcondition{1}{-1}{-e^{\frac{2\pi iz}{T}}\frac{c_j}{c_{j-1}}}{-c_0}{1+e^{\frac{2\pi iz}{T}}\frac{c_j}{c_{j-1}}}\right.\\
+	&s_-\br{z}=\frac{Q}{P}&&, \left\{\CFcondition{1}{-e^{\frac{2\pi iz}{T}}}{-e^{\frac{2\pi iz}{T}}\frac{c_{-j-1}}{c_{-j}}}{-c_{-1}}{1+e^{\frac{2\pi iz}{T}}\frac{c_{-j-1}}{c_{-j}}}\right.\\
+	&c_j=\frac{1}{T}\int_{T}s\br{z}e^{-j\frac{2\pi iz}{T}}dz
+\end{aligned}\end{equation}
+\clearpage

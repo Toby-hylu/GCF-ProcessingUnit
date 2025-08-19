@@ -1,0 +1,68 @@
+\pgfmathsetmacro{\hprang}{0.96}%
+\pgfmathsetmacro{\ptxA}{0.5 * (exp{\hprang}+exp{-\hprang})}%
+\pgfmathsetmacro{\ptyA}{0.5 * (exp{\hprang}-exp{-\hprang})}%
+\pgfmathsetmacro{\halfhprang}{\hprang * 0.5}%
+\pgfmathsetmacro{\domainMin}{-1}%
+\pgfmathsetmacro{\domainMax}{1}%
+\pgfmathsetmacro{\TanSlope}{atan{\ptxA / \ptyA}}%
+\typeout{Slope=\TanSlope}%
+\begin{figure}[!h]
+	\centering
+	\resizebox{0.4\linewidth}{!}{\begin{tikzpicture}[%
+		x=10cm, y=10cm,%
+		hprstate/.style={linestate, domain=\domainMin:\domainMax, smooth, samples=100},%
+	]%
+		\coordinate (O) at (0,0);%
+		
+		% hyperbola branches
+		\draw[name path=hyperbolaLeft, hprstate] plot({-cosh(\x)}, {sinh(\x)});%
+		\draw[name path=hyperbolaRight, hprstate] plot({cosh(\x)}, {sinh(\x)});%
+		\draw[name path=hyperbolaAbove, hprstate] plot({sinh(\x)}, {cosh(\x)});%
+		\draw[name path=hyperbolaBelow, hprstate] plot({sinh(\x)}, {-cosh(\x)});%
+		
+		% basic points
+		\coordinate (A) at (\ptxA, \ptyA);%
+		\coordinate (B) at (\ptxA, -\ptyA);%
+		\coordinate (J) at (-\ptxA, \ptyA);%
+		\draw[linestate, name path=OA] (O) node[below left, labelstate] {$O$} -- (A) node[right, labelstate] {$A$};%
+		\draw[linestate, name path=OB, dashed] (O) -- (B) node[right, labelstate] {$B$};%
+		\draw[linestate, name path=OJ, dashed] (O) -- (J) node[left, labelstate] {$J$};%
+		
+		% cosh and coth
+		\coordinate (G) at (0, \ptyA);%
+		\draw[linestate, name path=OG] (O) -- (G) node[above, labelstate] {$G$};%
+		\draw[linestate, name path=AG] (A) -- (G);%
+		\draw[linestate, name path=JG, dashed] (J) -- (G);%
+		\path[name intersections={of=OG and hyperbolaAbove, by={H}}];%
+		\path[name path=hypercotangent] (H) -- ($(H) + (0:1.5)$);%
+		\path[name intersections={of=hypercotangent and OA, by={F}}];%
+		\draw[linestate, name path=FH] (F) node[above left, labelstate] {$F$} -- (H) node[below left, labelstate] {$H$};%
+		
+		% sinh and tanh
+		\coordinate (C) at (\ptxA, 0);%
+		\draw[linestate, name path=OC] (O) -- (C) node[right, labelstate] {$C$};%
+		\draw[linestate, name path=AC] (A) -- (C);%
+		\draw[linestate, name path=BC, dashed] (B) -- (C);%
+		\path[name intersections={of=OC and hyperbolaRight, by={D}}];%
+		\path[name path=hypertangent] (D) -- ($(D) + (90:1.5)$);%
+		\path[name intersections={of=hypertangent and OA, by={E}}];%
+		\draw[linestate, name path=DE] (D) node[below left, labelstate] {$D$} -- (E) node[above left, labelstate] {$E$};%
+		
+		% sech
+		\path[linestate, name path=tanA] (A) -- ($(A) + (180+\TanSlope:3)$);%
+		\coordinate (L) at (0, -1);%
+		\draw[linestate, name path=OL] (O) -- (L) node[labelstate, below] {$L$};%
+		\path[name intersections={of=tanA and OL, by={M}}];%
+		\path[name intersections={of=tanA and OC, by={N}}];%
+		\draw[linestate, name path=AM] (A) -- (M) node[labelstate, left] {$M$};%
+		\node[labelstate, below=0pt of N] {$N$};% 
+		\coordinate (K) at (-1,0);%
+		\draw[linestate, name path=OK, dashed] (O) -- (K) node[labelstate, left] {$K$};%
+		
+		% half tanh
+		\path[name path=HalfTanhRad] (O) -- ({cosh(\halfhprang)}, {sinh(\halfhprang)});%
+		\path[name intersections={of=HalfTanhRad and DE, by={I}}];%
+		\draw[linestate, name path=OI] (O) -- (I) node[right, labelstate] {$I$};%
+		
+	\end{tikzpicture}}
+\end{figure}

@@ -1,0 +1,136 @@
+\begin{figure}[!h]%
+	\centering%
+	\resizebox{0.5\linewidth}{!}{\begin{tikzpicture}[node distance=1.0cm]%
+		% part (a)
+		%% bounding box
+		\path[use as bounding box] (-1.5cm, -4.5cm) rectangle (7.5cm, 0.5cm);%
+		%\draw (current bounding box.south west) rectangle (current bounding box.north east);%
+		
+		%% Ctrl block and ports
+		\node[state, minimum height=2.0cm, draw, anchor=north west] (Ctrl) at (0, 0) {\texttt{Ctrl}};%
+		\coordinate (CtrlWestI) at ($(Ctrl.north west) ! 0.125 ! (Ctrl.south west)$);%
+		\coordinate (CtrlWestII) at ($(Ctrl.north west) ! 0.25 ! (Ctrl.south west)$);%
+		\coordinate (CtrlWestIII) at ($(Ctrl.north west) ! 0.375 ! (Ctrl.south west)$);%
+		\coordinate (CtrlWestIV) at ($(Ctrl.north west) ! 0.5 ! (Ctrl.south west)$);%
+		\coordinate (CtrlWestV) at ($(Ctrl.north west) ! 0.625 ! (Ctrl.south west)$);%
+		\coordinate (CtrlWestVI) at ($(Ctrl.north west) ! 0.75 ! (Ctrl.south west)$);%
+		\coordinate (CtrlWestVII) at ($(Ctrl.north west) ! 0.875 ! (Ctrl.south west)$);%
+		\coordinate (CtrlEastI) at ($(Ctrl.north east) ! 0.125 ! (Ctrl.south east)$);%
+		\coordinate (CtrlEastII) at ($(Ctrl.north east) ! 0.25 ! (Ctrl.south east)$);%
+		\coordinate (CtrlEastIII) at ($(Ctrl.north east) ! 0.375 ! (Ctrl.south east)$);%
+		\coordinate (CtrlEastIV) at ($(Ctrl.north east) ! 0.5 ! (Ctrl.south east)$);%
+		\coordinate (CtrlEastV) at ($(Ctrl.north east) ! 0.625 ! (Ctrl.south east)$);%
+		\coordinate (CtrlEastVI) at ($(Ctrl.north east) ! 0.75 ! (Ctrl.south east)$);%
+		\coordinate (CtrlEastVII) at ($(Ctrl.north east) ! 0.875 ! (Ctrl.south east)$);%
+		
+		%% Enable arrow
+		\coordinate (EnaPortIn) at ([xshift=-1.0cm]CtrlWestI);%
+		\draw[transition] (EnaPortIn) -- (CtrlWestI) node[midstate] {\texttt{ena}};%
+		
+		%%Reset arrow
+		\coordinate (RstPortIn) at ([xshift=-1.0cm]CtrlWestIII);%
+		\draw[transition] (RstPortIn) -- (CtrlWestIII) node[midstate] {\texttt{rst}};%
+		
+		%% Clock arrow
+		\coordinate (ClkPortIn) at ([xshift=-1.0cm]CtrlWestV);%
+		\draw[transition] (ClkPortIn) -- (CtrlWestV) node[midstate] {\texttt{clk}};%
+		
+		%% Argument arrow
+		\coordinate (ArgPortIn) at ([xshift=-1.0cm]CtrlWestVII);%
+		\draw[transition] (ArgPortIn) -- (CtrlWestVII) node[midstate] {\texttt{arg}};%
+		
+		%% DFF for P
+		\node[state, draw, right=of CtrlEastII] (Pdff2) {$P_{k-2}$};%
+		\node[state, draw, right=of CtrlEastVI] (Pdff1) {$P_{k-1}$};%
+		\node[state, draw, below=of Pdff1] (Pdff0) {$P_k$};%
+		
+		%% DFF for Q
+		\node[state, draw, right=0.0cm of Pdff2] (Qdff2) {$Q_{k-2}$};%
+		\node[state, draw, right=0.0cm of Pdff1] (Qdff1) {$Q_{k-1}$};%
+		\node[state, draw, below=of Qdff1] (Qdff0) {$Q_k$};%
+		
+		%% ak and bk
+		\node[smallstate, right=0.0cm of CtrlEastI] (ak) {\textcolor{red}{$a_k$}};%
+		\node[smallstate, right=0.0cm of CtrlEastV] (bk) {\textcolor{red}{$b_k$}};%
+		
+		%% calculation arrows
+		\draw[transition, color=red] (CtrlEastII) -- (Qdff2.east);%
+		\draw[transition, color=red] (CtrlEastVI) -- (Qdff1.east);%
+		\draw[transition, color=blue] (Pdff2.north) -- (Pdff0.north);%
+		\draw[transition, color=blue] (Qdff2.north) -- (Qdff0.north);%
+		
+		%% labels
+		\node[smallstate, below=0.5cm of Ctrl, font=\scriptsize] (mult) {\textcolor{red}{\char"2192} Multiplication};%
+		\node[smallstate, below=0.0cm of mult, font=\scriptsize] (accu) {\textcolor{blue}{\char"2192} Accumulation};%
+		\node[smallstate, anchor=south] (label) at (current bounding box.south) {(a) MAC Phase};%
+	\end{tikzpicture}}%
+	\resizebox{0.5\linewidth}{!}{\begin{tikzpicture}[node distance=1.0cm]%
+		% part (a)
+		%% bounding box
+		\path[use as bounding box] (-1.5cm, -4.5cm) rectangle (7.5cm, 0.5cm);%
+		%\draw (current bounding box.south west) rectangle (current bounding box.north east);%
+		
+		%% Ctrl block and ports
+		\node[state, minimum height=2.0cm, draw, anchor=north west] (Ctrl) at (0, 0) {\texttt{Ctrl}};%
+		\coordinate (CtrlWestI) at ($(Ctrl.north west) ! 0.125 ! (Ctrl.south west)$);%
+		\coordinate (CtrlWestII) at ($(Ctrl.north west) ! 0.25 ! (Ctrl.south west)$);%
+		\coordinate (CtrlWestIII) at ($(Ctrl.north west) ! 0.375 ! (Ctrl.south west)$);%
+		\coordinate (CtrlWestIV) at ($(Ctrl.north west) ! 0.5 ! (Ctrl.south west)$);%
+		\coordinate (CtrlWestV) at ($(Ctrl.north west) ! 0.625 ! (Ctrl.south west)$);%
+		\coordinate (CtrlWestVI) at ($(Ctrl.north west) ! 0.75 ! (Ctrl.south west)$);%
+		\coordinate (CtrlWestVII) at ($(Ctrl.north west) ! 0.875 ! (Ctrl.south west)$);%
+		\coordinate (CtrlEastI) at ($(Ctrl.north east) ! 0.125 ! (Ctrl.south east)$);%
+		\coordinate (CtrlEastII) at ($(Ctrl.north east) ! 0.25 ! (Ctrl.south east)$);%
+		\coordinate (CtrlEastIII) at ($(Ctrl.north east) ! 0.375 ! (Ctrl.south east)$);%
+		\coordinate (CtrlEastIV) at ($(Ctrl.north east) ! 0.5 ! (Ctrl.south east)$);%
+		\coordinate (CtrlEastV) at ($(Ctrl.north east) ! 0.625 ! (Ctrl.south east)$);%
+		\coordinate (CtrlEastVI) at ($(Ctrl.north east) ! 0.75 ! (Ctrl.south east)$);%
+		\coordinate (CtrlEastVII) at ($(Ctrl.north east) ! 0.875 ! (Ctrl.south east)$);%
+		
+		%% Enable arrow
+		\coordinate (EnaPortIn) at ([xshift=-1.0cm]CtrlWestI);%
+		\draw[transition] (EnaPortIn) -- (CtrlWestI) node[midstate] {\texttt{ena}};%
+		
+		%%Reset arrow
+		\coordinate (RstPortIn) at ([xshift=-1.0cm]CtrlWestIII);%
+		\draw[transition] (RstPortIn) -- (CtrlWestIII) node[midstate] {\texttt{rst}};%
+		
+		%% Clock arrow
+		\coordinate (ClkPortIn) at ([xshift=-1.0cm]CtrlWestV);%
+		\draw[transition] (ClkPortIn) -- (CtrlWestV) node[midstate] {\texttt{clk}};%
+		
+		%% Argument arrow
+		\coordinate (ArgPortIn) at ([xshift=-1.0cm]CtrlWestVII);%
+		\draw[transition] (ArgPortIn) -- (CtrlWestVII) node[midstate] {\texttt{arg}};%
+		
+		%% DFF for P
+		\node[state, draw, right=of CtrlEastII] (Pdff2) {$P_{k-2}$};%
+		\node[state, draw, right=of CtrlEastVI] (Pdff1) {$P_{k-1}$};%
+		\node[state, draw, below=of Pdff1] (Pdff0) {$P_k$};%
+		
+		%% DFF for Q
+		\node[state, draw, right=0.0cm of Pdff2] (Qdff2) {$Q_{k-2}$};%
+		\node[state, draw, right=0.0cm of Pdff1] (Qdff1) {$Q_{k-1}$};%
+		\node[state, draw, below=of Qdff1] (Qdff0) {$Q_k$};%
+				
+		%% propagation arrows of P
+		\coordinate (Pdff0Inner) at ($(Pdff0.west) ! 0.75 ! (Pdff0.east)$);%
+		\coordinate (Pdff1Inner) at ($(Pdff1.west) ! 0.75 ! (Pdff1.east)$);%
+		\coordinate (Pdff2Inner) at ($(Pdff2.west) ! 0.75 ! (Pdff2.east)$);%
+		\draw[transition, color=blue, bend right] (Pdff0Inner) to (Pdff1Inner);%
+		\draw[transition, color=blue, bend right] (Pdff1Inner) to (Pdff2Inner);%
+		
+		%% propagation arrows of Q
+		\coordinate (Qdff0Inner) at ($(Qdff0.west) ! 0.75 ! (Qdff0.east)$);%
+		\coordinate (Qdff1Inner) at ($(Qdff1.west) ! 0.75 ! (Qdff1.east)$);%
+		\coordinate (Qdff2Inner) at ($(Qdff2.west) ! 0.75 ! (Qdff2.east)$);%
+		\draw[transition, color=blue, bend right] (Qdff0Inner) to (Qdff1Inner);%
+		\draw[transition, color=blue, bend right] (Qdff1Inner) to (Qdff2Inner);%
+		
+		%% labels
+		\node[smallstate, below=of Ctrl, font=\scriptsize] (accu) {\textcolor{blue}{\char"2192} Propagation};%
+		\node[smallstate, anchor=south] (label) at (current bounding box.south) {(a) Propagation Phase};%
+	\end{tikzpicture}}%
+	\caption{Possible Structure}%
+	\label{fig:struct}%
+\end{figure}

@@ -1,0 +1,310 @@
+\section{Hypergeometric Functions}%
+\subsection{Rising and Falling Factorials}
+Rising and falling factorials are important in hypergeometric functions. They are related to factorial. \par
+\begin{align}%
+	&\rising{a}{n}=\prod_{k=0}^{n-1}\br{a+k}=\frac{\br{a+n-1}!}{\br{a-1}!}
+	\label{eq:Rising:def}%
+	\\
+	&\falling{a}{n}=\prod_{k=0}^{n-1}\br{a-k}=\frac{a!}{\br{a-n}!}
+	\label{eq:Falling:def}%
+	\\
+	&\falling{a}{n}=\br{-1}^{n}\rising{-a}{n}
+	\label{eq:RisingFalling}%
+	\\
+	&n!=\rising{1}{n}=\rising{2}{n-1}
+	\label{eq:FacRising}
+\end{align}%
+Rising and falling factorials may be calculated when $a\in\mathbb{Z}_{<0}$ according to its definition, which is different from factorial. Despite, the following equation holds only for $a\notin\mathbb{Z}_{<0}$. \par
+\begin{equation}%
+	\frac{a}{a+n}=\frac{a\br{a+1}\dots\br{a+n-1}}{\br{a+1}\dots\br{a+n-1}\br{a+n}}=\frac{\rising{a}{n}}{\rising{a+1}{n}}%
+	\label{eq:Rising:fromFraction}
+\end{equation}%
+Even and odd decomposition equations are also useful. \par
+\begin{align}%
+	&\rising{a}{2n}=2^{2n}\br{\prod_{k=0}^{n-1}\frac{a+2k+1}{2}}\br{\prod_{k=0}^{n-1}\frac{a+2k}{2}}=2^{2n}\rising{\frac{a+1}{2}}{n}\rising{\frac{a}{2}}{n}
+	\label{eq:Rising:evenDecompose}%
+	\\
+	&\rising{a}{2n+1}=a\cdot\rising{a+1}{2n}=2^{2n}a\rising{\frac{a+2}{2}}{n}\rising{\frac{a+1}{2}}{n}
+	\label{eq:Rising:oddDecompose}%
+\end{align}
+
+\subsection{Definition}%
+Hypergeometric functions are defined as below. 
+\begin{equation}%
+	\hseries{p}{q}{a_1, \dots, a_p}{b_1, \dots, b_q}{z} = \sum_{j=0}^{N}\frac{\prod_{k=1}^{p}\rising{a_k}{j}}{\prod_{k=1}^{q}\rising{b_k}{j}}\frac{z^j}{j!}=\sum_{j=0}^{N}\beta_{j}\frac{z^j}{j!}, z\in\mathbb{C}%
+	\label{eq:Hyper:def}%
+\end{equation}%
+Obviously, there is reduction law of hypergeometric function: 
+\begin{equation}%
+	\hseries{p}{q}{a_1,\dots,a_{p-1},\lambda}{b_1,\dots,b_{q-1},\lambda}{z}=\hseries{p-1}{q-1}{a_1,\dots,a_{p-1}}{b_1,\dots,b_{q-1}}{z}%
+	\label{eq:Hyper:redcution}%
+\end{equation}%
+Addition or subtraction may construct another hypergeometric function. \par%
+Let $w\br{z}=\hseries{p}{q}{a_1,\dots,a_{p-1}}{b_1,\dots,b_{q-1}}{z}$. Consider the expressions below.\par
+\begin{align}
+	&\frac{w\br{z}+w\br{-z}}{2}=\sum_{j=0}^{\infty}\frac{\beta_j}{j!}\br{z^j+\br{-z}^j}=\sum_{j=0}^{\infty}\frac{\beta_{2j}\br{z^2}^j}{\br{2j}!}\\
+	&\frac{w\br{z}-w\br{-z}}{2}=\sum_{j=0}^{\infty}\frac{\beta_j}{j!}\br{z^j-\br{-z}^j}=z\sum_{j=0}^{\infty}\frac{\beta_{2j+1}\br{z^2}^j}{\br{2j+1}!}
+\end{align}
+Transfer the coefficients as following:\par
+\begin{align}%
+	&\frac{\beta_{2j}}{\br{2j}!}=\frac{\prod_{k=1}^{p}\rising{a_k}{2j}}{\prod_{k=1}^q\rising{b_k}{2j}}\frac{1}{\rising{1}{2j}}=\frac{\prod_{k=1}{p}\rising{\frac{a_k+1}{2}}{j}\rising{\frac{a_k}{2}}{j}}{\prod_{k=1}{q}\rising{\frac{b_k+1}{2}}{j}\rising{\frac{b_k}{2}}{j}}\frac{\br{4^{p-q-1}}^j}{\rising{\frac{1}{2}}{j}j!}\\
+	&\frac{\beta_{2j}}{\br{2j+1}!}=\frac{\prod_{k=1}^{p}\rising{a_k}{2j+1}}{\prod_{k=1}^q\rising{b_k}{2j+1}}\frac{1}{\rising{2}{2j}}=\beta_1\frac{\prod_{k=1}{p}\rising{\frac{a_k+2}{2}}{j}\rising{\frac{a_k+1}{2}}{j}}{\prod_{k=1}{q}\rising{\frac{b_k+2}{2}}{j}\rising{\frac{b_k+1}{2}}{j}}\frac{\br{4^{p-q-1}}^j}{\rising{\frac{3}{2}}{j}j!}
+\end{align}%
+The coefficients are in the form of hypergeometric functions after transferring. Thus, it can be derived that, \par
+\begin{align}%
+	&\frac{w\br{z}+w\br{-z}}{2}=\hseries{2p}{2q+1}{\frac{a_1}{2},\dots,\frac{a_p}{2},\frac{a_1+1}{2},\dots,\frac{a_p+1}{2}}{\frac{b_1}{2},\dots,\frac{b_q}{2},\frac{b_1+1}{2},\dots,\frac{b_q+1}{2}, \frac{1}{2}}{4^{p-q-1}z^2}%
+	\label{eq:Hyper:add}%
+	\\
+	&\frac{w\br{z}-w\br{-z}}{2}=\beta_1z\hseries{2p}{2q+1}{\frac{a_1+1}{2},\dots,\frac{a_p+1}{2},\frac{a_1+2}{2},\dots,\frac{a_p+2}{2}}{\frac{b_1+1}{2},\dots,\frac{b_q+1}{2},\frac{b_1+2}{2},\dots,\frac{b_q+2}{2}, \frac{3}{2}}{4^{p-q-1}z^2}%
+	\label{eq:Hyper:subtract}%
+\end{align}%
+
+\subsection{Differential Theorems of Hypergeometric Functions}
+Observe the coefficients: \par
+\begin{equation}%
+	\text{For }j>0, \beta_j=\frac{\prod_{k=1}^{p}\rising{a_k}{j}}{\prod_{k=1}^{q}\rising{b_k}{j}}=\beta_1\frac{\prod_{k=1}^{p}\rising{a_k+1}{j-1}}{\prod_{k=1}^{q}\rising{b_k+1}{j-1}}=\beta_1\beta'_{j-1}
+\end{equation}%
+The differential of a hypergeometric function is also a hypergeometric function. \par
+\begin{equation}%
+	\frac{dw}{dz}=\sum_{j=1}^{\infty}\frac{\beta_jz^{j-1}}{\br{j-1}!}=\beta_1\sum_{j=0}^{\infty}\frac{\beta'_jz^j}{j!}=\beta_1\hseries{p}{q}{a_1+1,\dots,a_p+1}{b_1+1,\dots,b_q+1}{z}%
+	\label{eq:Hyper:diff:first}%
+\end{equation}%
+In the following, this formula will be called the first differential theorem (of hypergeometric function). \par
+Then consider some $\lambda\notin\mathbb{Z}_{\leq0}$, \par
+\begin{equation}%
+	\br{1+\frac{z}{\lambda}\frac{d}{dz}}w=1+\sum_{j=1}^{\infty}\br{\frac{\beta_jz^j}{j!}+\frac{1}{\lambda}\frac{\beta_jz^j}{\br{j-1}!}}=1+\sum_{j=1}^{\infty}\frac{\beta_jz^j}{j!}\frac{\lambda+j}{\lambda}%
+\end{equation}%
+According to \ref{eq:Rising:fromFraction}, 
+\begin{equation}%
+	\frac{\lambda+j}{\lambda}=\frac{\rising{\lambda+1}{j}}{\rising{\lambda}{j}}\Rightarrow \br{1+\frac{z}{\lambda}\frac{d}{dz}}w=\hseries{p+1}{q+1}{a_1,\dots,a_p,\lambda+1}{b_1,\dots,b_q,\lambda}{z}%
+	\label{eq:Hyper:diff:second}%
+\end{equation}%
+In the following text, this formula will be called the second differential theorem (of hypergeometric function). For simplicity, an operator $\vartheta=z\frac{d}{dz}$ is defined, and the two differential theorems are written in the form of below. \par
+\begin{align}%
+	\vartheta\hseries{p}{q}{a_1,\dots,a_p}{b_1,\dots,b_q}{z}&=z\beta_1\hseries{p}{q}{a_1+1,\dots,a_p+1}{b_1+1,\dots,b_q+1}{z}%
+	\label{eq:Hyper:diff:first:thetaform}%
+	\\
+	\br{\lambda+\vartheta}\hseries{p}{q}{a_1,\dots,a_p}{b_1,\dots,b_q}{z}&=\lambda\hseries{p+1}{q+1}{a_1,\dots,a_p,\lambda+1}{b_1,\dots,b_q,\lambda}{z}%
+	\label{eq:Hyper:diff:second:thetaform}%
+\end{align}%
+\subsection{Contiguous Relationship and Differential Equation}
+Two hypergeometric functions are contiguous if and only if all coefficients among $a_1,\dots,a_p$ and $b_1,\dots,b_q$ are the same, except one of them has the difference $\pm1$. For instance, there are three functions as below. \par
+\begin{align}%
+	&w_0\br{z}=\hseries{p}{q}{a_1,\dots,a_j,\dots,a_p}{b_1,\dots,b_k,\dots,b_q}{z}\\
+	&w_1\br{z}=\hseries{p}{q}{a_1,\dots,a_j+1,\dots,a_p}{b_1,\dots,b_q}{z}\\
+	&w_2\br{z}=\hseries{p}{q}{a_1,\dots,a_p}{b_1,\dots,b_k-1,\dots,b_q}{z}
+\end{align}%
+Then, $w_0$ and $w_1$, and $w_0$ and $w_2$, are contiguous; while $w_1$ and $w_2$ are not. Sometimes this relationship will be written as: \par
+\begin{equation}
+	w_1=w_0\br{a_j+}, w_2=w_0\br{b_k-}%
+\end{equation}
+According to \ref{eq:Hyper:redcution} and \ref{eq:Hyper:diff:second:thetaform}: 
+\begin{align}%
+	&\text{Let }\lambda=a_j&\Rightarrow&\br{a_j+\vartheta}w=a_jw\br{a_j+}
+	\label{eq:Hyper:Contiguous:a}%
+	\\%
+	&\text{Let }\lambda=b_k-1&\Rightarrow&\br{b_k-1+\vartheta}w=\br{b_k-1}w\br{b_k-}%
+	\label{eq:Hyper:Contiguous:b}%
+\end{align}%
+From the contiguous relationships, the differential equation that a hypergeometric function satisfies can be derived. If we apply contiguous relationship to $a_1,\dots,a_p$ and $b_1,\dots,b_q$ recursively, \par
+\begin{align}%
+	\br{\prod_{k=1}^{p}\br{a_k+\vartheta}}w&=\br{\prod_{k=1}^{p}a_k}\hseries{p}{q}{a_1+1,\dots,a_p+1}{b_1,\dots,b_q}{z}%
+	\label{eq:Hyper:diffeq:step:first:a}%
+	\\%
+	\br{\prod_{k=1}^{q}\br{b_k-1|\vartheta}}w&=\br{\prod_{k=1}^{q}\br{b_k-1}}\hseries{p}{q}{a_1,\dots,a_p}{b_1-1,\dots,b_q-1}{z}%
+	\label{eq:Hyper:diffeq:step:first:b}%
+\end{align}%
+According to \ref{eq:Hyper:diffeq:step:first:b} and \ref{eq:Hyper:diff:first}, there is \par
+\begin{equation}%
+	\frac{d}{dz}\br{\prod_{k=1}^{q}\br{b_k-1+\vartheta}}w=\br{\prod_{k=1}^{p}a_k}\hseries{p}{q}{a_1+1,\dots,a_p+1}{b_1,\dots,b_q}{z}%
+	\label{eq:Hyper:diffeq:step:second:b}
+\end{equation}%
+From \ref{eq:Hyper:diffeq:step:first:a} and \ref{eq:Hyper:diffeq:step:second:b}, the differential equation that a hypergeometric function $w\br{z}$ satisfies is as below. \par
+\begin{equation}%
+	\br{\prod_{k=1}^{p}\br{a_k+\vartheta}}w=\frac{d}{dz}\br{\prod_{k=1}^{q}\br{b_k-1+\vartheta}}w%
+	\label{eq:Hyper:diffeq}%
+\end{equation}%
+Given that operator $\vartheta$ provides 1 order of differential, the equation above is a $\max\left\{p, q+1\right\}$-order differential equation. \par
+\subsection{Euler's Integral Transform of Hypergeometric Functions}
+The two kinds of Euler's integral are given as below. \par
+\begin{align}%
+	&\text{First kind: }&&B\br{a,b}=\int_{0}^{1}t^{a-1}\br{1-t}^{b-1}dt
+	\label{eq:EulerInt:First}%
+	\\
+	&\text{Second kind:}&&\Gamma\br{z}=\int_{0}^{\infty}t^{z-1}e^{-t}dt
+	\label{eq:EulerInt:Second}%
+\end{align}%
+They are proved by Euler to satisfy the relationship below. \par
+\begin{equation}%
+	B\br{a,b}=\frac{\Gamma\br{a}\Gamma\br{b}}{\Gamma\br{a+b}}%
+	\label{eq:EulerInt:relation}%
+\end{equation}%
+For some hypergeometric function $w\br{z}=\sum_{j=0}^{\infty}\beta_j\frac{z^j}{j!}$, consider the integral transform below. \par
+\begin{equation}%
+	I\br{z}=\int_{0}^{1}t^{a-1}\br{1-t}^{b-a-1}w\br{zt}dt=\sum_{j=0}^{\infty}\br{\beta_j\frac{z^j}{j!}\int_{0}^{1}t^{a+j-1}\br{1-t}^{b-a-1}dt}%
+	\label{eq:EulerTransform:step:first}%
+\end{equation}%
+Observe the integral item, according to \ref{eq:EulerInt:First}, \ref{eq:EulerInt:Second}, \ref{eq:EulerInt:relation} and the fact that $\Gamma\br{a+k}=\Gamma\br{a}\cdot\rising{a}{k}$, 
+\begin{equation}%
+	\int_{0}^{1}t^{a+j-1}\br{1-t}^{b-a-1}dt=B\br{a+j, b-a}=\frac{\Gamma\br{a+j}\Gamma\br{b-a}}{\Gamma\br{b+j}}=\frac{\rising{a}{j}}{\rising{b}{j}}B\br{a,b-a}%
+	\label{eq:EulerTransform:step:second}%
+\end{equation}%
+From \ref{eq:EulerTransform:step:first} and \ref{eq:EulerTransform:step:second}, Euler's integral transform can be derived: \par
+\begin{equation}%
+	\int_{0}^{1}t^{a-1}\br{1-t}^{b-a-1}\hseries{p}{q}{\dots}{\dots}{zt}dt=B\br{a,b-a}\hseries{p+1}{q+1}{\dots,a}{\dots,b}{z}%
+	\label{eq:EulerTransform}
+\end{equation}%
+\subsection{Basic Cases}
+The simplest case is $p=0, q=0$, which is natural exponential function as shown below. \par
+\begin{equation}%
+	\left.\begin{aligned}&w=\frac{dw}{dz}\\&w\br{0}=1\end{aligned}\right\}\Rightarrow w={}_0F_0\br{;;z}=e^z%
+	\label{eq:Hyper:exp}
+\end{equation}%
+Trigonometric and hyperbolic functions can be derived from natural exponential function. From \ref{eq:Hyper:add} and \ref{eq:Hyper:subtract}, 
+\begin{align}%
+	&\sin z &=& \frac{e^{iz}-e^{-iz}}{2i}&=&z{}_0F_1\br{;\frac{3}{2};-\frac{z^2}{4}}\label{eq:Hyper:sin}\\%
+	&\cos z&=& \frac{e^{iz}+e^{-iz}}{2}&=&{}_0F_1\br{;\frac{1}{2};-\frac{z^2}{4}}\label{eq:Hyper:cos}\\%
+	&\sinh z &=& \frac{e^{z}-e^{-z}}{2}&=&z{}_0F_1\br{;\frac{3}{2};\frac{z^2}{4}}\label{eq:Hyper:sinh}\\%
+	&\cosh z&=& \frac{e^{z}+e^{-z}}{2}&=&{}_0F_1\br{;\frac{1}{2};\frac{z^2}{4}}\label{eq:Hyper:cosh}\\%
+	&\sinc z&=&\left\{\begin{aligned}&1&\text{, if }&z=0\\&\frac{\sin z}{z}&\text{, if }&z\neq0\end{aligned}\right.&=&{}_0F_1\br{;\frac{3}{2};-\frac{-z^2}{4}}\label{eq:Hyper:sinc}%
+\end{align}%
+For other exponential functions $f\br{a;z}=a^z$, the hypergeometric form is as below. \par
+\begin{equation}%
+	f\br{a;z}=a^z=\br{e^{\ln{a}}}^z=e^{z\ln{a}}={}_0F_0\br{;;z\ln{a}}%
+	\label{eq:Hyper:expa}
+\end{equation}%
+When $p=1,q=0$, from the differential equation \ref{eq:Hyper:diffeq} we can derive the following. 
+\begin{equation}%
+	\left.\begin{aligned}
+		&\br{a+\vartheta}w=\frac{dw}{dz}\\%
+		&w\br{0}=1%
+	\end{aligned}\right\}%
+	\Rightarrow\left.\begin{aligned}%
+		&\frac{a}{1-z}dz=\frac{1}{w}dw\\%
+		&w\br{0}=1%
+	\end{aligned}\right\}%
+	\Rightarrow w\br{z}=\br{1-z}^{-a}={}_1F_0\br{a;;z}%
+	\label{eq:Hyper:pwr}%
+\end{equation}%
+According to \ref{eq:Hyper:add} and \ref{eq:Hyper:subtract}, 
+\begin{align}%
+	\frac{\br{1-z}^{-a}+\br{1+z}^{-a}}{2}&={}_2F_1\br{\frac{a}{2},\frac{a+1}{2};\frac{1}{2};z^2}
+	\label{eq:Hyper:pwrAdd}
+	\\%
+	\frac{\br{1-z}^{-a}-\br{1+z}^{-a}}{2}&=az{}_2F_1\br{\frac{a}{2}+1,\frac{a+1}{2};\frac{3}{2};z^2}%
+	\label{eq:Hyper:pwrSubtract}
+\end{align}%
+When $p=0,q=1$, the differential equation \ref{eq:Hyper:diffeq} is in the form of below. 
+\begin{equation}
+	w=\frac{d}{dz}\br{b-1+\vartheta}w\Rightarrow z\frac{d^2w}{{dz}^2}+b\frac{dw}{dz}-w=0%
+\end{equation}
+There is no simple special function for this equation. Despite, let $z=-\frac{t^2}{4}, w\br{z}=t^{1-b}y\br{t}$, then
+\begin{equation}
+	t^2\frac{d^2y}{{dt}^2}+t\frac{dy}{dt}+\br{t^2-\br{b-1}^2}y=0
+\end{equation}
+This is Bessel's differential equation. From the initial condition, the main branch solution is
+\begin{equation}
+	J_{b-1}\br{z}=\frac{1}{\Gamma\br{b}}\br{\frac{z}{2}}^{b-1}{}_0F_1\br{;b;-\frac{z^2}{4}}
+	\label{eq:Hyper:Bessel:bminus1}
+\end{equation}
+To simplify, let $b\to b+1$, then there is
+\begin{equation}
+	J_{b}\br{z}=\frac{1}{\Gamma\br{1+b}}\br{\frac{z}{2}}^{b}{}_0F_1\br{;1+b;-\frac{z^2}{4}}
+	\label{eq:Hyper:Bessel:b}
+\end{equation}
+When $b\notin\mathbb{Z}$, the other solution is
+\begin{equation}
+	J_{-b}\br{z}=\frac{1}{\Gamma\br{1-b}}\br{\frac{z}{2}}^{-b}{}_0F_1\br{;1-b;-\frac{z^2}{4}}
+\end{equation}
+When $b\in\mathbb{Z}$, the other solution, $Y_{b}\br{z}$, is too complicated to represent it with hypergeometric functions. Thus, I am not going to discuss it here. \par
+When $p=1,q=1$, the differential equation becomes
+\begin{equation}
+	\br{a+\vartheta}w=\frac{d}{dz}\br{b-1+\vartheta}w\Rightarrow w''+\br{b-z}w'-aw=0
+\end{equation}
+I am not going to discuss how to solve this equation here. The result is
+\begin{equation}
+	w=C_1{}_1F_1\br{a;b;z}+C_2U\br{a;b;z}
+\end{equation}
+The function ${}_1F_1\br{a;b;z}$ converges near $z=0$ but divergent near $z=\infty$, while $U\br{a;b;z}$ converges near $z=\infty$ but divergent near $z=0$. \par
+From \ref{eq:EulerTransform}, there is
+\begin{equation}
+	{}_1F_1\br{a;b;z}=\frac{\Gamma\br{b}}{\Gamma\br{a}\Gamma\br{b-a}}\int_{0}^{1}t^{a-1}\br{1-t}^{b-a-1}e^{zt}dt
+\end{equation}
+It is obvious that 
+\begin{equation}\begin{aligned}
+	&{}_1F_1\br{a;b;-z}=e^{-z}\frac{\Gamma\br{b}}{\Gamma\br{a}\Gamma\br{b-a}}\int_{0}^{1}t^{a-1}\br{1-t}^{b-a-1}e^{z\br{1-t}}dt\\
+	&=e^{-z}\frac{\Gamma\br{b}}{\Gamma\br{b-a}\Gamma\br{a}}\int_{0}^{1}\br{1-t}^{\br{b-a}-1}\br{1-\br{1-t}}^{b-\br{b-a}-1}e^{z\br{1-t}}d\br{1-t}\\%
+	&=e^{-z}{}_1F_1\br{b-a;b;z}%
+\end{aligned}\end{equation}
+The other solution has a similar integral form, 
+\begin{equation}
+	U\br{a;b;z} = \frac{1}{\Gamma\br{a}}\int_{0}^{\infty}t^{a-1}\br{1+t}^{b-a-1}e^{-zt}dt
+	\label{eq:Hyper:U}
+\end{equation}
+Similar to hypergeometric functions, there is
+\begin{gather}
+	\frac{d}{dz}U\br{a;b;z}=-aU\br{a+1;b+1;z}\\%
+	U\br{a;b;z}=z^{1-b}U\br{1+a-b;2-b;z}%
+	\label{eq:Hyper:U:diff}
+\end{gather}
+And contiguous relationship, 
+\begin{align}
+	&U\br{a-1;b;z}&=&\br{z+2a-b}U\br{a;b;z}-a\br{a-b+1}U\br{a+1;b;z}
+	\label{eq:Hyper:U:contiguous:a}
+	\\%
+	&U\br{a;b;z}&=&\frac{b+z}{b-a}U\br{a;b+1;z}-\frac{z}{b-a}U\br{a;b+2;z}
+	\label{eq:Hyper:U:contiguous:b}
+\end{align}
+Some examples of this case are given below. 
+\begin{gather}
+	{}_1F_1\br{1;2;z}=\frac{1}{z}\int_{0}^{1}e^{zt}d\br{zt}=\frac{e^z-1}{z}
+	\label{eq:Hyper:fracexp}
+	\\%
+	\gamma\br{s,z}=\int_{0}^{z}t^{s-1}e^{-t}dt=z^s\int_{0}^{1}t^{s-1}{}_0F_0\br{;;-zt}dt=\frac{z^s}{s}{}_1F_1\br{s;s+1;-z}
+	\label{eq:Hyper:gamma}
+	\\%
+	\Gamma\br{s,z}=\int_{z}^{\infty}t^{s-1}e^{-t}dt=z^se^{-z}\int_{0}^{\infty}\br{u+1}^{s-1}e^{-zu}du=z^se^{-z}U\br{1;s+1;z}
+	\label{eq:Hyper:Gamma}
+	\\%
+	\erf{z}=\frac{2}{\sqrt{\pi}}\int_{0}^{z}e^{-t^2}dt=\frac{\gamma\br{\frac{1}{2},z^2}}{\sqrt{\pi}}=\frac{2z}{\sqrt{\pi}}{}_1F_1\br{\frac{1}{2};\frac{3}{2};-z^2}
+	\label{eq:Hyper:erf}
+	\\
+	\erfc{z}=\frac{2}{\sqrt{\pi}}\int_{z}^{\infty}e^{-t^2}dt=\frac{\Gamma\br{\frac{1}{2},z^2}}{\sqrt{\pi}}=\frac{z}{\sqrt{\pi}}e^{-z^2}U\br{1;\frac{3}{2};z^2}
+	\label{eq:Hyper:erfc}
+	\\
+	E_n\br{z}=\int_{1}^{\infty}\frac{e^{-zt}}{t^n}dt=e^{-z}\int_{0}^{\infty}\br{1+u}^{-n}e^{-zu}du=e^{-z}U\br{1;2-n;z}
+	\label{eq:Hyper:ExpInt}
+\end{gather}
+When $p=2,q=1$, differential equation \ref{eq:Hyper:diffeq} becomes
+\begin{equation}\begin{aligned}
+	&\br{a_1+\vartheta}\br{a_2+\vartheta}w=\frac{d}{dz}\br{b-1+\vartheta}\\
+	&\Rightarrow z\br{1-z}w''+\br{b-z\br{a_1+a_2+1}}w'-a_1a_2w=0
+\end{aligned}\end{equation}
+For $b\notin\mathbb{Z}_{\leq0}$, the solution is
+\begin{equation}
+	w=C_1{}_2F_1\br{a_1,a_2;b;z}+C_2z^{1-b}{}_2F_1\br{1+a_1-b,1+a_2-b;2-b;z}
+\end{equation}
+Despite, since solution to the original equation is complicated, using \ref{eq:EulerTransform} of $\br{1-z}^{-a_2}$ is much faster: 
+\begin{equation}
+	\int_{0}^{1}t^{a_1-1}\br{1-t}^{b-a-1}\br{1-zt}^{-a_2}dt=B\br{a,b-a}{}_2F_1\br{a_1,a_2;b;z}
+\end{equation}
+Some examples are given below. 
+\begin{gather}
+	-\frac{\ln\br{1-z}}{z}=-\frac{1}{z}\int_{0}^{1}\frac{d\br{1-tz}}{1-tz}={}_2F_1\br{1,1;2;z}
+	\label{eq:Hyper:ln}
+	\\
+	\arcsin{z}=z\int_{0}^{1}\br{1-z^2t^2}^{-\frac{1}{2}}dt=z{}_2F_1\br{\frac{1}{2},\frac{1}{2};\frac{3}{2};z^2}
+	\label{eq:Hyper:arcsin}
+	\\
+	\arsinh{z}=z\int_{0}^{1}\br{1+z^2t^2}^{-\frac{1}{2}}dt=z{}_2F_1\br{\frac{1}{2},\frac{1}{2};\frac{3}{2};-z^2}
+	\label{eq:Hyper:arsinh}
+	\\
+	\arctan{z}=z\int_{0}^{1}\br{1+z^2t^2}^{-1}dt=z{}_2F_1\br{1,\frac{1}{2};\frac{3}{2};-z^2}
+	\label{eq:Hyper:arctan}
+	\\
+	\artanh{z}=z\int_{0}^{1}\br{1-z^2t^2}^{-1}dt=z{}_2F_1\br{1,\frac{1}{2};\frac{3}{2};z^2}
+	\label{eq:Hyper:artanh}
+	\\
+	P_n^{\br{\alpha,\beta}}\br{z}=\frac{\rising{\alpha+1}{n}}{n!}{}_2F_1\br{-n,1+\alpha+\beta+n;\alpha+1;\frac{1-z}{2}}
+\end{gather}
+\clearpage

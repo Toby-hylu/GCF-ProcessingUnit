@@ -1,0 +1,46 @@
+\section{Error Function}
+In fact, the Gauss's Continued Fraction given in \ref{eq:Gauss:erf:cond} calculates Dawson's minus Integral, 
+\begin{equation}
+	D_{-}\br{z}=\frac{\sqrt{\pi}}{2}e^{z^2}\erf{z}=\frac{Q}{P}, \left\{\CFcondition{1}{1}{\br{-1}^j2jz^2}{z}{1+2j}\right.
+\end{equation}
+The plus counterpart is defined as, 
+\begin{equation}
+	D_{+}\br{z}=\frac{\sqrt{\pi}}{2}e^{-z^2}\erfi{z}=\frac{-i\sqrt{\pi}}{2}e^{-z^2}\erf\br{iz}
+\end{equation}
+From above there is, 
+\begin{equation}
+	D_{+}\br{z}=\frac{\sqrt{\pi}}{2}e^{-z^2}\erfi{z}=\frac{Q}{P}, \left\{\CFcondition{1}{1}{\br{-1}^j 2j\br{-z^2} }{z}{1+2j}\right.
+\end{equation}
+From the discussions, it is necessary to generate $e^{\pm z^2}$ to approximate the error functions with Gauss's Continued Fraction. 
+\begin{align}
+	&\erf{z}=\frac{Q}{P}&&, \left\{\CFcondition{1}{1}{\br{-1}^j2jz^2}{\frac{2z}{\sqrt{\pi}}e^{-z^2}}{1+2j}\right.\\
+	&\erfi{z}=\frac{Q}{P}&&, \left\{\CFcondition{1}{1}{\br{-1}^j2j\br{-z^2}}{\frac{2z}{\sqrt{\pi}}e^{z^2}}{1+2j}\right.
+\end{align}
+Also, the cumulative distribution function, $\Phi\br{z}$, can be derived as below. 
+\begin{equation}
+	\Phi\br{z}=\frac{1}{\sqrt{2\pi}}\int_{-\infty}{z}e^{-\frac{t^2}{2}}dt=\frac{1}{2}\br{1+\erf\br{\frac{z}{\sqrt{2}}}}
+\end{equation}
+Thus, its condition description is, 
+\begin{equation}
+	\Phi\br{z}=\frac{1}{2}+\frac{Q}{P}, \left\{\CFcondition{1}{1}{\br{-1}^jjz^2}{\frac{z}{\sqrt{\pi}}e^{-\frac{z^2}{2}}}{1+2j}\right.
+\end{equation}
+The Fresnel's Intergrals are defined as below, which can be calculated with error functions. 
+\begin{align}
+	&S\br{z}&&=\int_{0}^{z}\sin\br{t^2}dt&&=\sqrt{\frac{\pi}{2}}\frac{1+i}{4}\br{\erf\br{\frac{1+i}{\sqrt{2}}z}-i\erf\br{\frac{1-i}{\sqrt{2}}z}}\\
+	&C\br{z}&&=\int_{0}^{z}\cos\br{t^2}dt&&=\sqrt{\frac{\pi}{2}}\frac{1-i}{4}\br{\erf\br{\frac{1+i}{\sqrt{2}}z}+i\erf\br{\frac{1-i}{\sqrt{2}}z}}
+\end{align}
+
+\begin{comment}
+According to \ref{eq:Hyper:erf}, they are actually, 
+\begin{align}
+	&\erf\br{\frac{1+i}{\sqrt{2}}z}&&=\frac{\sqrt{2}\br{1+i}z}{\sqrt{\pi}}{}_1F_1\br{\frac{1}{2};\frac{3}{2};-iz^2}\\
+	&i\erf\br{\frac{1-i}{\sqrt{2}}z}&&=\frac{\sqrt{2}\br{1+i}z}{\sqrt{\pi}}{}_1F_1\br{\frac{1}{2};\frac{3}{2};iz^2}
+\end{align}
+Then from \ref{eq:Hyper:add} and \ref{eq:Hyper:subtract}, 
+\begin{align}
+	&S\br{z}=\frac{iz}{2}\frac{1}{3}z{}_1F_2\br{\frac{3}{4};,\frac{7}{4},\frac{3}{2};-\frac{z^4}{4}}\\
+	&C\br{z}=\frac{iz}{2}{}_1F_2\br{\frac{1}{4};\frac{5}{4},\frac{1}{2};-\frac{z^4}{4}}
+\end{align}
+\end{comment}
+
+\clearpage

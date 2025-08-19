@@ -1,0 +1,46 @@
+% premable TikZ part
+\usepackage{tikz}%
+\usetikzlibrary{arrows.meta}%
+\usetikzlibrary{positioning}%
+\usetikzlibrary{calc}%
+\usetikzlibrary{intersections}%
+\usetikzlibrary{angles}%
+\usetikzlibrary{quotes}%
+\tikzset{%
+	arrowtip/.tip={%
+		Stealth[width=5pt, length=3pt, inset=0pt, sep=-0.5pt]%
+	}%
+}%
+\tikzset{%
+	state/.style={%
+		minimum height=1.0cm,%
+		minimum width=2.0cm,%
+		align=center,%
+		thick,%
+		inner sep=0pt,%
+		outer sep=0pt,%
+	},%
+	transition/.style={%
+		-arrowtip,%
+		thick,%
+	},%
+	midstate/.style={%
+		midway,%
+		align=center,%
+		inner sep=0pt,%
+		outer sep=0pt,%
+		above,%
+	},%
+	smallstate/.style={%
+		minimum height=0.5cm,%
+		minimum width=1.0cm,%
+		align=center,%
+		inner sep=0pt,%
+		outer sep=0pt,%
+		font=\small,%
+	},%
+	linestate/.style={line width=3pt},%
+	labelstate/.style={font=\huge},%
+	anglestate/.style={draw, linestate, angle radius=0.5cm},%
+	anglelabelstate/.style={angle eccentricity=0.07cm, labelstate},%
+}%

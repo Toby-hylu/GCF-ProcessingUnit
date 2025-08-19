@@ -1,0 +1,30 @@
+\section{Bessel Functions}
+There are several types of Bessel functions. Since they are solutions to quadratic differential equations, there are always two kinds. In each row, the left one is the first kind, and the right the second. 
+\begin{align}
+	&\text{Bessel: }&&J_{b}=\frac{\br{\frac{z}{2}}^{b}}{\Gamma\br{b+1}}{}_0F_1\br{;b+1;-\frac{z^2}{4}}&&Y_{n}=\frac{J_{b}\br{z}\cos\br{b\pi}-J_{-b}\br{z}}{\sin{b\pi}}\\
+	&\text{Hankel: }&&H_b^{\br{1}}\br{z}=J_{b}\br{z}+iY_{b}\br{z}&&H_b^{\br{2}}\br{z}=J_{b}\br{z}-iY_{b}\br{z}\\
+	&\text{Modified Bessel: }&&I_{b}=\frac{\br{\frac{z}{2}}^{b}}{\Gamma\br{b+1}}{}_0F_1\br{;b+1;\frac{z^2}{4}}&&K_{n}=\frac{\pi}{2}\frac{I_{-b}\br{z}-I_{b}\br{z}}{\sin{b\pi}}\\
+	&\text{Spherical Bessel: }&&j_b\br{z}=\sqrt{\frac{\pi}{2z}}J_{b+\frac{1}{2}}\br{z}&&y_b\br{z}=\sqrt{\frac{\pi}{2z}}Y_{b+\frac{1}{2}}\br{z}\\
+	&\text{Spherical Hankel: }&&h_b^{\br{1}}\br{z}=j_{b}\br{z}+iy_{b}\br{z}&&h_b^{\br{2}}\br{z}=j_{b}\br{z}-iy_{b}\br{z}\\
+	&\text{Riccati-Bessel: }&&S_b\br{z}=\sqrt{\frac{\pi z}{2}}J_{b+\frac{1}{2}}\br{z}&&C_b\br{z}=-\sqrt{\frac{\pi z}{2}}Y_{b+\frac{1}{2}}\br{z}\\
+	&\text{Riccati Hankel: }&&\zeta\br{z}=S_b\br{z}+iC_b\br{z}&&\xi\br{z}=S_b\br{z}-iC\br{z}
+\end{align}
+For Bessel and Hankel functions, 
+\begin{equation}
+	Z_{b-1}\br{z}=\frac{2b}{z}Z_{b}\br{z}-Z_{b+1}\br{z}\Rightarrow \frac{Z_{b}}{Z_{b-1}}=\frac{z}{{2b}+\fraK{j=1}{\infty}{-z^2}{2b+2j}}
+\end{equation}
+For spherical / Ricatti Bessel and Hankel functions, 
+\begin{equation}
+	Z_{b-1}\br{z}=\frac{2b+1}{z}Z_{b}\br{z}-Z_{b+1}\br{z}\Rightarrow \frac{Z_{b}}{Z_{b-1}}=\frac{z}{{2b+1}+\fraK{j=1}{\infty}{-z^2}{2b+2j+1}}
+\end{equation}
+For $I_b\br{z}$ and $e^{bi\pi}K_{b}\br{z}$, 
+\begin{equation}
+	Z_{b-1}\br{z}=\frac{2b}{z}Z_{b}\br{z}+Z_{b+1}\br{z}\Rightarrow \frac{Z_{b}}{Z_{b-1}}=\frac{z}{{2b}+\fraK{j=1}{\infty}{z^2}{2b+2j}}
+\end{equation}
+In the case $b\notin\mathbb{Z}$ (or $b\notin\frac{1}{2}\mathbb{Z}$ when it comes to spherical / Ricatti functions), the approximation is simple: According to \ref{eq:Euler:Bessel} and \ref{eq:Gauss:ratioBessel}, it is of no difficulty to derive all $J_b\br{z}$, and the relationship between the first kinds and the second kinds are all well defined for non-integer $b$. \par
+The problem is the integer case, in which the relationships are complicated with digamma functions or Harmonic numbers. Thus, some other methods like Look-up table must be used. Perhaps utilize the equation below. 
+\begin{equation}
+	K_0\br{z}=\int_{0}^{\infty}\frac{\cos\br{zt}}{\sqrt{\br{t^2+1}}}dt
+\end{equation}
+And then apply the Gauss's Continued Fractions and other relationships to derive those second kinds in integer case.
+\clearpage 

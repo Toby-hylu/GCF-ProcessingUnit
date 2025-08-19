@@ -1,0 +1,65 @@
+% Math definitions
+\DeclareMathOperator*{\erf}{erf}
+\DeclareMathOperator*{\erfc}{erfc}
+\DeclareMathOperator*{\erfi}{erfi}
+\DeclareMathOperator*{\sinc}{sinc}
+\DeclareMathOperator*{\versin}{versin}
+\DeclareMathOperator*{\vercos}{vercos}
+\DeclareMathOperator*{\coversin}{coversin}
+\DeclareMathOperator*{\covercos}{covercos}
+\DeclareMathOperator*{\exsec}{exsec}
+\DeclareMathOperator*{\excsc}{excsc}
+\DeclareMathOperator*{\crd}{crd}
+\DeclareMathOperator*{\sech}{sech}
+\DeclareMathOperator*{\csch}{csch}
+\DeclareMathOperator*{\arsinh}{arsinh}
+\DeclareMathOperator*{\arcosh}{arcosh}
+\DeclareMathOperator*{\artanh}{artanh}
+\DeclareMathOperator*{\versinh}{versinh}
+\DeclareMathOperator*{\vercosh}{vercosh}
+\DeclareMathOperator*{\coversinh}{coversinh}
+\DeclareMathOperator*{\covercosh}{covercosh}
+\DeclareMathOperator*{\exsech}{exsech}
+\DeclareMathOperator*{\excsch}{excsch}
+\DeclareMathOperator*{\crdh}{crdh}
+\newcommand{\CFKsign}{\mathop{\mathrm{K}}}
+\newcommand{\fraK}[4]{%
+	%#1: lower bound
+	%#2: upper bound
+	%#3: partial numerator
+	%#4: partial denominator
+	\CFKsign_{#1}^{#2}\left(\frac{#3}{#4}\right)%
+}%
+\newcommand{\rising}[2]{\left(#1\right)^{\overline{\left(#2\right)}}}%
+\newcommand{\falling}[2]{\left(#1\right)^{\underline{\left(#2\right)}}}%
+\newcommand{\pseries}[5]{%
+	%#1: lower bound
+	%#2: upper bound
+	%#3: coefficient
+	%#4: argument
+	%#5: factorial number
+	\sum_{#1}^{#2}#3\frac{#4}{\left(#5\right)!}%
+}%
+\newcommand{\hseries}[5]{%
+	%#1: p
+	%#2: q
+	%#3: a1, ..., ap
+	%#4: b1, ..., bq
+	%#5: argument
+	{}_{#1}F_{#2}\left(\begin{aligned}&{#3}\\&{#4}\end{aligned};{#5}\right)%
+}%
+\newcommand{\CFcondition}[5]{%
+	%#1: P_-1
+	%#2: P_0
+	%#3: a_j
+	%#4: Q_0
+	%#5: b_j
+	\begin{aligned}%
+		P_{-1} &= #1, &P_0 &= #2, &a_j &= #3\\%
+		Q_{-1} &= 0, &Q_0 &= #4, &b_j &= #5%
+	\end{aligned}%
+}%
+\newcommand{\br}[1]{\left(#1\right)}%
+\newcommand{\absbr}[1]{\left|#1\right|}%
+\newcommand{\ceilbr}[1]{\left\lceil#1\right\rceil}%
+\newcommand{\floorbr}[1]{\left\lfloor#1\right\rfloor}%
