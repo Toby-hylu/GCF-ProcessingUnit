@@ -2,8 +2,7 @@
 'Geconfrac' package provides Continued Fraction classes. 
 - BaseDefs      : basic definitions
 - FunctionDefs  : temporary functions that are not classified yet
-- erfics        : error function family
-- gammas        : gamma function family
+- expintegrals  : exponential integral, gamma, erf, etc. 
 - hyperbolics   : hyperbolic functions
 - rationals     : rational functions
 - trigonometrics: trigonometric functions

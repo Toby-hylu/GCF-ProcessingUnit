@@ -7,7 +7,7 @@ def spemob(                             # M(z) = (1-z) / (1+z), special mobius
   return (1-z) / (1+z)
 # --------------------------------------#------------------------------------- #
 # --------------------------------------#------------------------------------- #
-class M2_rational_Geconfrac(Geconfrac): # M(M(z)^(-a))
+class M2_rational(Geconfrac):           # M(M(z)^(-a))
   def __init__(self, pwr, pq_scale: bool=False):
     super().__init__(
       a=lambda j, z: z ** 2 * (pwr**2 - j**2),
@@ -20,7 +20,7 @@ class M2_rational_Geconfrac(Geconfrac): # M(M(z)^(-a))
     )
 # --------------------------------------#------------------------------------- #
 # --------------------------------------#------------------------------------- #
-class M1_rational_Geconfrac(Geconfrac): # M(z)^(-a)
+class M1_rational(Geconfrac):           # M(z)^(-a)
   def __init__(self, pwr, pq_scale: bool=False):
     super().__init__(
       a=lambda j, z: z ** 2 * (pwr**2 - j**2),
@@ -33,7 +33,7 @@ class M1_rational_Geconfrac(Geconfrac): # M(z)^(-a)
     )
 # --------------------------------------#------------------------------------- #
 # --------------------------------------#------------------------------------- #
-class M0_rational_Geconfrac(Geconfrac): # z^(-a)
+class M0_rational(Geconfrac):           # z^(-a)
   def __init__(self, pwr, pq_scale: bool=False):
     super().__init__(
       a=lambda j, z: (1-z)**2 * (pwr**2 - j**2),
@@ -46,7 +46,7 @@ class M0_rational_Geconfrac(Geconfrac): # z^(-a)
     )
 # --------------------------------------#------------------------------------- #
 # --------------------------------------#------------------------------------- #
-class M1_sqrt_Geconfrac(Geconfrac):     # sqrt(M(z))
+class M1_sqrt(Geconfrac):               # sqrt(M(z))
   def __init__(self, pq_scale: bool=False):
     super().__init__(
       a=lambda j, z: -z**2              ,
@@ -59,7 +59,7 @@ class M1_sqrt_Geconfrac(Geconfrac):     # sqrt(M(z))
     )
 # --------------------------------------#------------------------------------- #
 # --------------------------------------#------------------------------------- #
-class M0_sqrt_Geconfrac(Geconfrac):     # sqrt(z)
+class M0_sqrt(Geconfrac):               # sqrt(z)
   def __init__(self, pq_scale: bool=False):
     super().__init__(
       a=lambda j, z: -(1-z)**2          ,

@@ -22,9 +22,9 @@ For $I_b\br{z}$ and $e^{bi\pi}K_{b}\br{z}$,
 	Z_{b-1}\br{z}=\frac{2b}{z}Z_{b}\br{z}+Z_{b+1}\br{z}\Rightarrow \frac{Z_{b}}{Z_{b-1}}=\frac{z}{{2b}+\fraK{j=1}{\infty}{z^2}{2b+2j}}
 \end{equation}
 In the case $b\notin\mathbb{Z}$ (or $b\notin\frac{1}{2}\mathbb{Z}$ when it comes to spherical / Ricatti functions), the approximation is simple: According to \ref{eq:Euler:Bessel} and \ref{eq:Gauss:ratioBessel}, it is of no difficulty to derive all $J_b\br{z}$, and the relationship between the first kinds and the second kinds are all well defined for non-integer $b$. \par
-The problem is the integer case, in which the relationships are complicated with digamma functions or Harmonic numbers. Thus, some other methods like Look-up table must be used. Perhaps utilize the equation below. 
-\begin{equation}
-	K_0\br{z}=\int_{0}^{\infty}\frac{\cos\br{zt}}{\sqrt{\br{t^2+1}}}dt
-\end{equation}
-And then apply the Gauss's Continued Fractions and other relationships to derive those second kinds in integer case.
+Modified Bessel functions can also be written as U function, 
+\begin{align}
+	&{}_1F_1\br{a;2a;z}&&=e^{\frac{z}{2}}\br{\frac{z}{4}}^{\frac{1}{2}-a}\Gamma\br{a+\frac{1}{2}}I_{a-\frac{1}{2}}\br{\frac{z}{2}}\\
+	&U\br{a;2a;z}&&=e^{\frac{z}{2}}z^{\frac{1}{2}-a}\frac{1}{\sqrt{\pi}}K_{a-\frac{1}{2}}\br{\frac{z}{2}}
+\end{align}
 \clearpage 

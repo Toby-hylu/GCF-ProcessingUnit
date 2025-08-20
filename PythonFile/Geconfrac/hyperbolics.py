@@ -2,7 +2,7 @@
 from .BaseDefs import Geconfrac
 import numpy as np
 # --------------------------------------#------------------------------------- #
-class exp_Geconfrac(Geconfrac):         # exp (z)
+class exp(Geconfrac):                   # exp (z)
   def __init__(self, pq_scale: bool=False):
     super().__init__(
       a=lambda j, z: z ** 2             ,
@@ -15,7 +15,7 @@ class exp_Geconfrac(Geconfrac):         # exp (z)
     )
 # --------------------------------------#------------------------------------- #
 # --------------------------------------#------------------------------------- #
-class tanh_Geconfrac(Geconfrac):        # tanh (z)
+class tanh(Geconfrac):                  # tanh (z)
   def __init__(self, pq_scale: bool=False):
     super().__init__(
       a=lambda j, z: z ** 2             ,
@@ -28,7 +28,7 @@ class tanh_Geconfrac(Geconfrac):        # tanh (z)
     )
 # --------------------------------------#------------------------------------- #
 # --------------------------------------#------------------------------------- #
-class coth_Geconfrac(Geconfrac):        # coth (z)
+class coth(Geconfrac):                  # coth (z)
   def __init__(self, pq_scale: bool=False):
     super().__init__(
       a=lambda j, z: z ** 2             ,
@@ -41,7 +41,7 @@ class coth_Geconfrac(Geconfrac):        # coth (z)
     )
 # --------------------------------------#------------------------------------- #
 # --------------------------------------#------------------------------------- #
-class hatanh_Geconfrac(Geconfrac):      # tanh (z/2)
+class hatanh(Geconfrac):                # tanh (z/2)
   def __init__(self, pq_scale: bool=False):
     super().__init__(
       a=lambda j, z: z ** 2             ,
@@ -54,7 +54,7 @@ class hatanh_Geconfrac(Geconfrac):      # tanh (z/2)
     )
 # --------------------------------------#------------------------------------- #
 # --------------------------------------#------------------------------------- #
-class hacoth_Geconfrac(Geconfrac):      # coth (z/2)
+class hacoth(Geconfrac):                # coth (z/2)
   def __init__(self, pq_scale: bool=False):
     super().__init__(
       a=lambda j, z: z ** 2             ,
@@ -67,7 +67,7 @@ class hacoth_Geconfrac(Geconfrac):      # coth (z/2)
     )
 # --------------------------------------#------------------------------------- #
 # --------------------------------------#------------------------------------- #
-class sinh_Geconfrac(Geconfrac):        # sinh (z)
+class sinh(Geconfrac):                  # sinh (z)
   def __init__(self, pq_scale: bool=False):
     super().__init__(
       a=lambda j, z: z ** 2             ,
@@ -80,7 +80,7 @@ class sinh_Geconfrac(Geconfrac):        # sinh (z)
     )
 # --------------------------------------#------------------------------------- #
 # --------------------------------------#------------------------------------- #
-class cosh_Geconfrac(Geconfrac):        # cosh (z)
+class cosh(Geconfrac):                  # cosh (z)
   def __init__(self, pq_scale: bool=False):
     super().__init__(
       a=lambda j, z: z ** 2             ,
@@ -93,7 +93,7 @@ class cosh_Geconfrac(Geconfrac):        # cosh (z)
     )
 # --------------------------------------#------------------------------------- #
 # --------------------------------------#------------------------------------- #
-class sech_Geconfrac(Geconfrac):        # sech (z)
+class sech(Geconfrac):                  # sech (z)
   def __init__(self, pq_scale: bool=False):
     super().__init__(
       a=lambda j, z: z ** 2             ,
@@ -106,7 +106,7 @@ class sech_Geconfrac(Geconfrac):        # sech (z)
     )
 # --------------------------------------#------------------------------------- #
 # --------------------------------------#------------------------------------- #
-class csch_Geconfrac(Geconfrac):        # csch (z)
+class csch(Geconfrac):                  # csch (z)
   def __init__(self, pq_scale: bool=False):
     super().__init__(
       a=lambda j, z: z ** 2             ,
@@ -119,7 +119,7 @@ class csch_Geconfrac(Geconfrac):        # csch (z)
     )
 # --------------------------------------#------------------------------------- #
 # --------------------------------------#------------------------------------- #
-class versinh_Geconfrac(Geconfrac):     # versinh (z)
+class versinh(Geconfrac):               # versinh (z)
   def __init__(self, pq_scale: bool=False):
     super().__init__(
       a=lambda j, z: z ** 2             ,
@@ -132,7 +132,7 @@ class versinh_Geconfrac(Geconfrac):     # versinh (z)
     )
 # --------------------------------------#------------------------------------- #
 # --------------------------------------#------------------------------------- #
-class vercosh_Geconfrac(Geconfrac):     # vercosh (z)
+class vercosh(Geconfrac):               # vercosh (z)
   def __init__(self, pq_scale: bool=False):
     super().__init__(
       a=lambda j, z: z ** 2             ,
@@ -145,7 +145,7 @@ class vercosh_Geconfrac(Geconfrac):     # vercosh (z)
     )
 # --------------------------------------#------------------------------------- #
 # --------------------------------------#------------------------------------- #
-class coversinh_Geconfrac(Geconfrac):   # coversinh (z)
+class coversinh(Geconfrac):             # coversinh (z)
   def __init__(self, pq_scale: bool=False):
     super().__init__(
       a=lambda j, z: z ** 2             ,
@@ -158,7 +158,7 @@ class coversinh_Geconfrac(Geconfrac):   # coversinh (z)
     )
 # --------------------------------------#------------------------------------- #
 # --------------------------------------#------------------------------------- #
-class covercosh_Geconfrac(Geconfrac):   # covercosh (z)
+class covercosh(Geconfrac):             # covercosh (z)
   def __init__(self, pq_scale: bool=False):
     super().__init__(
       a=lambda j, z: z ** 2             ,
@@ -171,7 +171,7 @@ class covercosh_Geconfrac(Geconfrac):   # covercosh (z)
     )
 # --------------------------------------#------------------------------------- #
 # --------------------------------------#------------------------------------- #
-class exsech_Geconfrac(Geconfrac):      # exsech (z)
+class exsech(Geconfrac):                # exsech (z)
   def __init__(self, pq_scale: bool=False):
     super().__init__(
       a=lambda j, z: z ** 2             ,
@@ -184,7 +184,7 @@ class exsech_Geconfrac(Geconfrac):      # exsech (z)
     )
 # --------------------------------------#------------------------------------- #
 # --------------------------------------#------------------------------------- #
-class excsch_Geconfrac(Geconfrac):      # excsch (z)
+class excsch(Geconfrac):                # excsch (z)
   def __init__(self, pq_scale: bool=False):
     super().__init__(
       a=lambda j, z: z ** 2             ,
@@ -197,7 +197,7 @@ class excsch_Geconfrac(Geconfrac):      # excsch (z)
     )
 # --------------------------------------#------------------------------------- #
 # --------------------------------------#------------------------------------- #
-class artanh_Geconfrac(Geconfrac):      # artanh (z)
+class artanh(Geconfrac):                # artanh (z)
   def __init__(self, pq_scale: bool=False):
     super().__init__(
       a=lambda j, z: -(j*z) ** 2        ,
@@ -210,7 +210,7 @@ class artanh_Geconfrac(Geconfrac):      # artanh (z)
     )
 # --------------------------------------#------------------------------------- #
 # --------------------------------------#------------------------------------- #
-class m_arsinh_Geconfrac(Geconfrac):    # arsinh (z) / sqrt(1+z^2)
+class m_arsinh(Geconfrac):              # arsinh (z) / sqrt(1+z^2)
   def __init__(self, pq_scale: bool=False):
     super().__init__(
       a=lambda j, z: j* z**2 * (j - (-1)**j),
@@ -220,5 +220,31 @@ class m_arsinh_Geconfrac(Geconfrac):    # arsinh (z) / sqrt(1+z^2)
       pq_scale=pq_scale                 ,
       name='modified arsinh'            ,
       baseline=lambda z: np.asinh(z) / np.sqrt(1+z**2),
+    )
+# --------------------------------------#------------------------------------- #
+# --------------------------------------#------------------------------------- #
+class arcoth(Geconfrac):                # arcoth (z)
+  def __init__(self, pq_scale: bool=False):
+    super().__init__(
+      a=lambda j, z: -j ** 2            ,
+      b=lambda j, z: z * (2*j + 1)      ,
+      output_fn=lambda p, q: q / p      ,
+      beta=lambda z: 1                  , 
+      pq_scale=pq_scale                 ,
+      name='arcoth'                     ,
+      baseline=lambda z: np.atanh(1/z)  ,
+    )
+# --------------------------------------#------------------------------------- #
+# --------------------------------------#------------------------------------- #
+class m_arcsch(Geconfrac):              # arcsch (z) / sqrt(1+z^2)
+  def __init__(self, pq_scale: bool=False):
+    super().__init__(
+      a=lambda j, z: j * (j - (-1)**j)  ,
+      b=lambda j, z: z * (2*j + 1)      ,
+      output_fn=lambda p, q: q / p      ,
+      beta=lambda z: 1                  , 
+      pq_scale=pq_scale                 ,
+      name='modified arcsch'            ,
+      baseline=lambda z: z * np.asinh(1/z) / np.sqrt(1+z**2),
     )
 # --------------------------------------#------------------------------------- #

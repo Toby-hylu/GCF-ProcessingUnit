@@ -2,7 +2,7 @@ from .BaseDefs import Geconfrac
 import numpy as np
 import scipy.special as sp
 # --------------------------------------#------------------------------------- #
-class ratioBessel_Geconfrac(Geconfrac): # J(b;z) / J(b-1;z)
+class ratioBessel(Geconfrac):           # J(b;z) / J(b-1;z)
   def __init__(self, b, pq_scale: bool=False):
     super().__init__(
       a=lambda j, z: -z ** 2            ,
@@ -14,7 +14,7 @@ class ratioBessel_Geconfrac(Geconfrac): # J(b;z) / J(b-1;z)
     )
 # --------------------------------------#------------------------------------- #
 # --------------------------------------#------------------------------------- #
-class LnPlus_Geconfrac(Geconfrac):      # ln (1+z)
+class LnPlus(Geconfrac):                # ln (1+z)
   def __init__(self, pq_scale: bool=False):
     super().__init__(
       a=lambda j, z: -(j*z)**2          ,
